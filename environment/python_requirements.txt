@@ -1,0 +1,16 @@
+# Versions recorded by the project's Phase 0 environment check.
+python==3.13.2
+numpy==2.4.6
+pandas==3.0.3
+networkx==3.6.1
+matplotlib==3.10.9
+scipy==1.17.1
+scikit-learn==1.8.0
+seaborn==0.13.2
+leidenalg==0.12.0
+igraph==1.0.0
+
+# Note: the frozen analysis report records the implementation and method versions.
+# Package availability can differ on CSF; preserve the recorded method semantics and
+# validate against the supplied reference outputs.
+

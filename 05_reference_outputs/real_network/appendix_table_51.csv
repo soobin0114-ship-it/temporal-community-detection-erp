@@ -1,0 +1,6 @@
+Run,Selected Q,Initial range,Boundary trigger,Expansion
+1,21,2-20,not met,none
+2,25,2-20,>=5% repeats select Q20,expanded to 2-25
+3,25,2-20,>=5% repeats select Q20,expanded to 2-25
+4,23,2-20,not met,none
+5,24,2-20,not met,none

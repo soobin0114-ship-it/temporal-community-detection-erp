@@ -1,0 +1,12 @@
+Recorded execution environment
+------------------------------
+MATLAB: R2024b (24.2.0.2712019)
+GenLouvain: 2.2.0
+GenLouvain commit: 4d7afc15ec6a8c0a5e979611bb383b58e61afe8a
+Optimiser: iterated_genlouvain
+Postprocessor: ordered multilayer postprocessor
+randmove: moverandw
+
+The complete output of MATLAB `ver` was not preserved in the curated evidence.
+GenLouvain source and compiled MEX binaries are intentionally excluded.
+

@@ -1,0 +1,10 @@
+Recorded execution environment
+------------------------------
+R version: 4.5.0
+dynsbm: 0.8
+
+The original full `sessionInfo()` console record was not preserved in the curated
+project evidence. No retrospective `renv.lock` has been manufactured. Reproducers
+should save `sessionInfo()` from their own run and compare the dynsbm version and
+compiled-package status before interpreting numerical differences.
+

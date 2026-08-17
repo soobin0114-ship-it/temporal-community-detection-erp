@@ -1,0 +1,10 @@
+Recorded CSF software modules
+-----------------------------
+MATLAB module: apps/binapps/matlab/R2024b
+R: 4.5.0 with dynsbm 0.8
+Python: project Python environment; exact package versions are in python_requirements.txt
+Compute policy: CPU only; no GPU required
+
+Historical Slurm wrappers preserve resource requests used for individual stages. The
+exact full `module list` output was not retained, so it is not reconstructed here.
+

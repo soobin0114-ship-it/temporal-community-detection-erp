@@ -1,0 +1,9 @@
+week_or_interval,ground_truth_event,affected_communities,node_set_change,expected_evaluator_label
+4,Birth,S assembled from donors in A-E,Community S appears; the fixed node universe is unchanged,birth
+5-7,Growth,S,Membership transfers increase S from 50 to 180 nodes,growth
+8-10,Split,S -> S1 + S2,One parent continues as two child branches,split
+11-14,Growth,S1,S1 increases from 101 to 151 nodes,growth
+11-14,Contraction,S2,S2 decreases from 79 to 70 nodes,contraction
+11-14,Asymmetric divergence,S1 and S2,Sibling branches move in opposite size directions,asymmetric_divergence
+15-17,Death,S2,The S2 lineage terminates after contraction,death
+18-20,Merge,C + D -> CD,Two parents combine into the CD child lineage,merge

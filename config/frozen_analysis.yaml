@@ -1,0 +1,97 @@
+release:
+  title: Comparison of Temporal Community Detection Methods in Dynamic Cross-Selling Networks
+  status: private_pre_release
+  commit: PENDING_FINAL_RELEASE
+  tag: PENDING_FINAL_RELEASE
+
+data:
+  product: "Dunnhumby Let's Get Sort-of-Real"
+  raw_parts: 9
+  fiscal_weeks: 117
+  period_start: 2006-04-10
+  period_end: 2008-07-06
+  node_field: PROD_CODE_10
+  fixed_nodes: 250
+  basket_field: BASKET_ID
+  week_field: SHOP_WEEK
+  remove_zero_spend_rows: true
+  zero_spend_rows_removed: 1045
+  retain_missing_customer_code: true
+  missing_cust_code_rows: 59534209
+  missing_cust_code_percent: 19.3587
+
+network:
+  undirected: true
+  self_loops: false
+  fixed_node_universe: true
+  weekly_isolates_retained: true
+  edge_threshold: null
+  binary_edge: "1 for every observed category co-occurrence"
+  weighted_edge: "cosine co-purchase weight"
+  edge_persistence: "|E_t intersection E_(t-1)| / |E_t union E_(t-1)|"
+
+synthetic_benchmark:
+  nodes: 1000
+  snapshots: 30
+  scenarios: 180
+  mixing_parameters: [0.1, 0.3, 0.5]
+  mean_degree_targets: [5, 10, 20]
+  calibration_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  heldout_seeds: [15, 16, 17, 18, 19, 20]
+  edge_churn: 0.05
+  within_weight: "Uniform(0.6, 1.0)"
+  between_weight: "Uniform(0.05, 0.35)"
+  event_types: [birth, growth, split, merge, contraction, death, asymmetric_divergence]
+  persistence_scored_separately: true
+
+methods:
+  louvain:
+    software: "NetworkX louvain_communities"
+    seeds: [1, 7, 13, 21, 42, 101, 202, 303, 404, 505]
+    aggregation: median
+    binary_gamma: 0.60
+    weighted_gamma: 0.55
+  mucha:
+    software: "GenLouvain 2.2.0 / MATLAB R2024b"
+    commit: 4d7afc15ec6a8c0a5e979611bb383b58e61afe8a
+    optimiser: iterated_genlouvain
+    randmove: moverandw
+    binary: {gamma: 0.60, alpha: 0.25, omega: 0.25}
+    weighted:
+      gamma: 1.75
+      alpha: 0.05
+      omega: "alpha times scenario median positive intralayer weight"
+  dsbm:
+    software: "R 4.5.0 / dynsbm 0.8 / select.dynsbm"
+    nstart: 5
+    external_repeats_synthetic: 3
+    external_repeats_real: 5
+    synthetic_q_range: [2, 12]
+    weighted_extension_q_range: [13, 14]
+    real_initial_q_range: [2, 20]
+    real_one_time_expansion_q_range: [21, 25]
+    binary_emission: Bernoulli
+    weighted_emission: zero-inflated_Gaussian_positive_edge
+
+evaluator:
+  tau_event: 0.30
+  min_event_size_rule: "max(3, ceil(0.005*N))"
+  synthetic_min_event_size: 5
+  real_min_event_size: 3
+  onset_tolerance_weeks: 1
+  assignment: maximum_weight_one_to_one_within_event_type
+  eligible_pair: "same event type AND onset within +/-1 week AND participant Jaccard >= 0.30"
+  match_score: "0.50*participant_jaccard + 0.25*temporal_overlap + 0.25*direction_agreement"
+  empty_empty_event_type: undefined_and_excluded_from_macro
+  stable_core:
+    minimum_weeks: 4
+    minimum_nodes: 3
+    maximum_turnover_each_transition: 0.10
+    split_or_merge_allowed: false
+
+real_data_diagnostics:
+  median_edge_persistence: 0.951
+  median_density: 0.854
+  seasonal_audit_weeks: [200643, 200644, 200743, 200744]
+  exclusion_applied: false
+

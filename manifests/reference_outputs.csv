@@ -1,0 +1,13 @@
+reference_file,actual_file,tolerance,report_items,notes
+05_reference_outputs/heldout_binary/report_table_03.csv,heldout_binary/report_table_03.csv,1e-9,Table 3,"Frozen decimal export"
+05_reference_outputs/heldout_binary/appendix_table_36.csv,heldout_binary/appendix_table_36.csv,1e-9,Appendix Table 36,"F.1 binary headline"
+05_reference_outputs/heldout_weighted/report_table_05.csv,heldout_weighted/report_table_05.csv,1e-9,Table 5,"Frozen decimal export"
+05_reference_outputs/heldout_weighted/appendix_table_37.csv,heldout_weighted/appendix_table_37.csv,1e-9,Appendix Table 37,"F.1 weighted headline"
+05_reference_outputs/threshold_sweep/appendix_table_48.csv,threshold_sweep/appendix_table_48.csv,1e-9,Appendix Table 48,"H.1 threshold sweep"
+05_reference_outputs/threshold_sweep/appendix_table_49.csv,threshold_sweep/appendix_table_49.csv,1e-9,Appendix Table 49,"H.2 equality audit"
+05_reference_outputs/real_network/report_table_07.csv,real_network/report_table_07.csv,1e-9,Table 7,"Main real-network summary"
+05_reference_outputs/real_network/appendix_table_50.csv,real_network/appendix_table_50.csv,1e-9,Appendix Table 50,"I.1 structure"
+05_reference_outputs/real_network/appendix_table_51.csv,real_network/appendix_table_51.csv,1e-9,Appendix Table 51,"I.2 Q selection"
+05_reference_outputs/real_network/appendix_table_52.csv,real_network/appendix_table_52.csv,1e-9,Appendix Table 52,"I.3 candidate rates"
+05_reference_outputs/real_network/appendix_table_53.csv,real_network/appendix_table_53.csv,1e-9,Appendix Table 53,"I.3 seasonal diagnostics"
+

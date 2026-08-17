@@ -1,0 +1,4 @@
+Method,Median K,K range,Singleton rate,Largest share,Mean turnover,Repeat NMI
+Louvain,8,2-14,84.6%,96.8%,0.4%,1.000
+Mucha,111,86-120,60.9%,7.6%,11.0%,0.968
+dSBM-ICL,24,21-25,9.5%,10.4%,23.4%,0.864

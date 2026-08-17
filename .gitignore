@@ -1,0 +1,38 @@
+# Raw and derived restricted data
+data/*
+!data/README.md
+*.csv.gz
+*.mat
+*.rds
+*.RData
+
+# Large execution logs and scheduler outputs
+*.log
+logs/
+slurm-*.out
+*.err
+
+# Third-party library bodies
+02_methods/mucha/GenLouvain*/
+external/
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets*
+
+# Local environments and caches
+__pycache__/
+*.py[cod]
+.Rhistory
+.DS_Store
+.venv/
+venv/
+
+# Generated local outputs
+outputs/
+work/
+

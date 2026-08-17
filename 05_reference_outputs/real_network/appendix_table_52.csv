@@ -1,0 +1,4 @@
+Method,Runs,Raw candidates,Eligible transitions,/100 transitions,/100 lineage-weeks,SCC count
+Louvain,10,30,"9,870",0.30,0.30,10
+Mucha,5,"8,183","64,331",12.72,12.61,495
+dSBM,5,"3,992","13,676",29.19,28.94,205

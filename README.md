@@ -1,0 +1,122 @@
+# Comparison of Temporal Community Detection Methods in Dynamic Cross-Selling Networks
+
+## Overview
+
+This is the reproducibility repository accompanying the ERP report. It provides the
+frozen configuration, the core data-preparation and method code, the common evaluator,
+selected orchestration scripts, small reference outputs, and a deterministic release
+checker. The Technical Appendix is the formal procedural specification; this README is
+the execution entry point.
+
+Repository URL: https://github.com/soobin0114-ship-it/temporal-community-detection-erp
+
+## What is included and not included
+
+Included: original project code required to identify the reported execution paths,
+frozen settings, environment records, script-to-output mapping, selected reported
+reference tables, provenance records, and the reference-output checker.
+
+Not included: Dunnhumby raw files, row-level or basket-level derivatives, large weekly
+edge lists, model-fit bodies, scheduler logs, credentials, personal absolute paths,
+GenLouvain source, compiled MEX files, or a licence grant for third-party software.
+
+## Data access
+
+Obtain Dunnhumby's **Let's Get Sort-of-Real** full nine-part dataset directly from
+https://www.dunnhumby.com/source-files/. Follow `data/README.md`. The release expects
+117 fiscal weeks and a fixed universe of 250 `PROD_CODE_10` categories after the
+documented audit; it does not automate redistribution or download.
+
+## Requirements
+
+- Python environment recorded in `environment/python_requirements.txt`.
+- R 4.5.0 with dynsbm 0.8 for the dSBM route.
+- MATLAB R2024b and GenLouvain 2.2.0 at commit
+  `4d7afc15ec6a8c0a5e979611bb383b58e61afe8a` for the Mucha route.
+- CPU execution; CSF/Slurm is required only for reproducing the original large-scale
+  scheduling pattern.
+
+## Reproduction in six steps
+
+1. **Prepare an isolated environment.** Install the recorded packages and third-party
+   components. Save your own Python package list, R `sessionInfo()`, and MATLAB `ver`
+   output. Expected time: environment-dependent.
+2. **Obtain and audit the data.** Place the nine provider archives outside the
+   repository, set `DUNNHUMBY_RAW_DIR`, and run the preflight. Confirm the totals in
+   `data/README.md`. Expected time: storage and hardware dependent; the full input is
+   approximately 4.3 GB compressed.
+3. **Build inputs.** Run the synthetic generator and binary/weighted input builders, or
+   build the 117 real weekly graphs. Inputs and outputs are listed in
+   `manifests/script_output_map.csv`. Expected time: hardware dependent.
+4. **Fit the three methods under the frozen settings.** Use the scripts in
+   `02_methods/` and `config/frozen_analysis.yaml`. Do not tune on held-out or real
+   outputs. Expected time: CSF/scheduler dependent.
+5. **Evaluate and assemble reported outputs.** Apply the common evaluator in
+   `03_evaluation/evaluator_v9_C3_C7/`, followed by only the mapped experiment scripts
+   in `04_experiments/`. Expected time: scheduler dependent; no portable wall-time is
+   asserted because the retained evidence records task counts rather than a complete
+   cross-platform timing log.
+6. **Verify release outputs.** From the repository root run:
+
+   ```text
+   python tools/verify_reference_outputs.py --actual-root 05_reference_outputs
+   ```
+
+   Expected time: under one minute on a typical workstation. This validates release
+   packaging; it is not a substitute for refitting the stochastic models.
+
+For retained scripts that import modules from another repository folder, use the
+cross-platform launcher rather than editing `PYTHONPATH`, for example:
+
+```text
+python tools/run_with_repo_paths.py 03_evaluation/evaluator_v9_C3_C7/test_c7_event_f1_v9_FF.py
+python tools/run_with_repo_paths.py 01_data_preparation/phase2_step09_build_binary_inputs.py --help
+```
+
+## Script-to-output map
+
+`manifests/script_output_map.csv` maps every main Table 1-7 and the headline appendix
+tables in F.1-F.5, G.1-G.2, H.1-H.2, and I.1-I.3 to a generating or assembly route.
+Derived diagnostics are assigned to their parent route rather than expanded into an
+unbounded file catalogue.
+
+## Verifying reference outputs
+
+`manifests/reference_outputs.csv` lists each supplied reference CSV, its comparison
+path, and its tolerance. The verifier checks exact structure and text values, and uses
+`abs(actual - expected) <= tolerance` for numeric cells. The default absolute tolerance
+is `1e-9` because the supplied reference tables are frozen decimal exports, not fresh
+stochastic model fits.
+
+## Repository release and provenance
+
+The repository remains private during double-checking. Final commit SHA and tag are
+`PENDING FINAL RELEASE`. Before public release, regenerate `manifests/MANIFEST.sha256`,
+run the privacy scan, perform a clean-clone check, and verify the reference outputs.
+See `PROVENANCE.md`.
+
+## Known limitations
+
+- Raw and derived restricted data are absent, so the empirical route requires separate
+  provider access.
+- The full synthetic and empirical model-fitting pipeline was not re-executed while
+  packaging this release.
+- Historical scripts retain some CSF-oriented defaults; the release interface is the
+  documented CLI/config path, not a personal absolute path.
+- GenLouvain/MATLAB and dynsbm/R results can be sensitive to version, compiler, and
+  optimiser details; compare against the supplied references and record deviations.
+- Real-network lifecycle candidates are descriptive and have no ground-truth labels.
+
+## AI-assisted work
+
+The required AI-use disclosure is provided in the submitted ERP report and is not
+duplicated here. AI assistance was used to organise this release and improve procedural
+documentation. No model was refit and no new numerical research result was introduced
+during packaging; the reported values were exported from, and checked against, the
+final report.
+
+## Citation and contact
+
+Use the citation details in the submitted ERP report. Dataset-access questions should
+be directed to Dunnhumby through its Source Files page. Repository release contact is
+the owner of the GitHub account shown in the repository URL.

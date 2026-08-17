@@ -1,0 +1,7 @@
+Item,Result
+Audit definition,macro Event-F1 at tau_event=0.30
+Profiles checked,7: six primary profiles plus binary dSBM-Qcal
+Reference tables,"F.1 (binary), F.2 (weighted), E.3 (Qcal)"
+Exact matches,7/7
+Model refit during sweep,none
+Method parameter reselection during sweep,none

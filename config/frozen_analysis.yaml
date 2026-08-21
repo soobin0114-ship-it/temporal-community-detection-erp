@@ -1,8 +1,9 @@
 release:
   title: Comparison of Temporal Community Detection Methods in Dynamic Cross-Selling Networks
-  status: private_pre_release
-  commit: PENDING_FINAL_RELEASE
-  tag: PENDING_FINAL_RELEASE
+  status: public_release
+  release_date: 2026-08-21
+  commit: RESOLVE_FROM_TAG_v1.0.0
+  tag: v1.0.0
 
 data:
   product: "Dunnhumby Let's Get Sort-of-Real"
@@ -89,9 +90,14 @@ evaluator:
     maximum_turnover_each_transition: 0.10
     split_or_merge_allowed: false
 
+statistical_inference:
+  bootstrap_resamples: 5000
+  main_seed: 20260802
+  event_type_seed: 20260803
+  note: "Executable and detailed-appendix setting; fixed PDF page 28 contains an isolated 10000-resample narrative discrepancy"
+
 real_data_diagnostics:
   median_edge_persistence: 0.951
   median_density: 0.854
   seasonal_audit_weeks: [200643, 200644, 200743, 200744]
   exclusion_applied: false
-

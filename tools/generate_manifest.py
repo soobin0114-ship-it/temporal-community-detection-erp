@@ -27,11 +27,13 @@ def main() -> int:
         and "__pycache__" not in path.parts
     )
     lines = [f"{digest(path)}  {path.relative_to(root).as_posix()}" for path in files]
-    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # Force LF even on Windows so GNU `sha256sum -c` does not interpret a CR
+    # as part of each manifest path.
+    with output.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write("\n".join(lines) + "\n")
     print(f"wrote {len(lines)} entries to {output}")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

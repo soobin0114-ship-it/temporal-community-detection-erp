@@ -29,14 +29,17 @@ The graph-building route requires, at minimum, `SHOP_WEEK`, `BASKET_ID`,
 
 ## Expected layout
 
-Place the provider's nine raw archives in a directory outside this repository and set
-`DUNNHUMBY_RAW_DIR` to that directory. Do not copy the archives into `data/`.
+Place the provider's nine raw archives in a directory outside this repository. Do not
+copy the archives into `data/`. The scripts use explicit command-line paths; setting an
+environment variable alone does not supply their required `--zip-dir` argument.
 
 Run:
 
-```text
-python 01_data_preparation/dunnhumby_real_zip_preflight.py --help
-python 01_data_preparation/build_real_weekly_copurchase_graphs.py --help
+```powershell
+$RawDataDir = 'D:\path\to\dunnhumby-nine-zips'
+$WorkDir = 'D:\erp-reproduction'
+python 01_data_preparation\dunnhumby_real_zip_preflight.py --zip-dir $RawDataDir --report-dir "$WorkDir\preflight" --expected-parts 9 --expected-weeks 117
+python 01_data_preparation\build_real_weekly_copurchase_graphs.py --zip-dir $RawDataDir --output-dir "$WorkDir\real_graphs" --report-dir "$WorkDir\real_graph_audit" --top-n 250 --expected-zero-spend-rows 1045
 ```
 
 The preflight must confirm nine input parts, 117 fiscal weeks, and the required column
@@ -44,4 +47,3 @@ set before graph construction. The graph builder must then reproduce the fixed
 250-category node universe and the audit totals above. Local absolute paths appearing
 in historical scheduler wrappers are not release interfaces; use command-line
 arguments or environment variables.
-

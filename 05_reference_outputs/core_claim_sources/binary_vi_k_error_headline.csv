@@ -1,0 +1,13 @@
+track,profile,metric,c9_equal_condition_mean
+binary,binary_dsbm_native,mean_k_detected,5.422222222222223
+binary,binary_dsbm_qcal,mean_k_detected,4.773456790123457
+binary,binary_louvain,mean_k_detected,8.343518518518518
+binary,binary_mucha,mean_k_detected,4.172222222222222
+binary,binary_dsbm_native,mean_k_error,1.404938271604938
+binary,binary_dsbm_qcal,mean_k_error,1.09320987654321
+binary,binary_louvain,mean_k_error,5.29537037037037
+binary,binary_mucha,mean_k_error,1.7703703703703704
+binary,binary_dsbm_native,mean_vi,1.041943146345756
+binary,binary_dsbm_qcal,mean_vi,1.0144862607926308
+binary,binary_louvain,mean_vi,1.3359380772118128
+binary,binary_mucha,mean_vi,1.1706030885624292

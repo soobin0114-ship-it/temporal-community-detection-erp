@@ -36,6 +36,20 @@ documented audit; it does not automate redistribution or download.
 - CPU execution; CSF/Slurm is required only for reproducing the original large-scale
   scheduling pattern.
 
+## Release identity
+
+- Status: **public release**
+- Release date: **2026-08-21**
+- Public repository: https://github.com/soobin0114-ship-it/temporal-community-detection-erp
+- Examiner-facing tag: `v1.0.0`
+- Release commit and tagged source-ZIP SHA-256: `REPRODUCIBILITY_STATUS.md`
+- Fixed ERP PDF used for the release audit: SHA-256
+  `affd72aeaee0e0dccaeF62af20e2163778bd7d175732deddd4b94757f6b73c80`
+  (hexadecimal is case-insensitive).
+
+The tag is the authoritative frozen identifier. The release record also names the
+commit resolved by that tag and the checksum of the downloaded tagged source ZIP.
+
 ## Reproduction in six steps
 
 1. **Prepare an isolated environment.** Install the recorded packages and third-party
@@ -59,14 +73,15 @@ documented audit; it does not automate redistribution or download.
 6. **Verify release outputs.** From the repository root run:
 
    ```text
-   python tools/verify_reference_outputs.py --actual-root 05_reference_outputs
+   python tools/verify_release_evidence.py
    ```
 
    Expected time: under one minute on a typical workstation. This validates release
    packaging; it is not a substitute for refitting the stochastic models.
 
-For retained scripts that import modules from another repository folder, use the
-cross-platform launcher rather than editing `PYTHONPATH`, for example:
+Exact PowerShell and POSIX commands, output locations and stop conditions are in
+`docs/END_TO_END.md`. For retained scripts that import modules from another repository
+folder, use the cross-platform launcher rather than editing `PYTHONPATH`, for example:
 
 ```text
 python tools/run_with_repo_paths.py 03_evaluation/evaluator_v9_C3_C7/test_c7_event_f1_v9_FF.py
@@ -82,18 +97,43 @@ unbounded file catalogue.
 
 ## Verifying reference outputs
 
-`manifests/reference_outputs.csv` lists each supplied reference CSV, its comparison
-path, and its tolerance. The verifier checks exact structure and text values, and uses
-`abs(actual - expected) <= tolerance` for numeric cells. The default absolute tolerance
-is `1e-9` because the supplied reference tables are frozen decimal exports, not fresh
-stochastic model fits.
+`manifests/reference_outputs.csv` lists the exact table exports checked cell by cell.
+`manifests/core_claim_coverage.csv` extends the audit to the aggregate source files for
+Tables 3-7, Figures 4-6 and the principal appendix diagnostics. The release verifier
+checks those files by SHA-256 and then executes the cell-level table comparison. This
+is an integrity and coverage test of the packaged evidence; it is not a claim that a
+new stochastic refit will be bit-identical.
 
 ## Repository release and provenance
 
-The repository remains private during double-checking. Final commit SHA and tag are
-`PENDING FINAL RELEASE`. Before public release, regenerate `manifests/MANIFEST.sha256`,
-run the privacy scan, perform a clean-clone check, and verify the reference outputs.
-See `PROVENANCE.md`.
+The repository is a public release dated 2026-08-21. Tag `v1.0.0`, its resolved commit,
+the tagged source-ZIP SHA-256 and the validation transcript are controlled in
+`REPRODUCIBILITY_STATUS.md`. The release process regenerates
+`manifests/MANIFEST.sha256`, runs the privacy scan, performs clean-clone checks and runs
+`python tools/verify_release_evidence.py`. See `PROVENANCE.md`.
+
+The final manifest check is:
+
+```text
+python tools/generate_manifest.py
+sha256sum -c manifests/MANIFEST.sha256
+```
+
+The generator writes LF line endings on every platform so the second command is
+portable to GNU `sha256sum` on GitHub/Linux and Git Bash on Windows.
+
+## Python and bootstrap record
+
+The canonical analysis and reproduction interpreter recorded in the fixed ERP PDF is
+Python 3.12.7, with NetworkX 3.3. Python 3.13.2 was an earlier packaging-only capture
+and is not an analysis runtime. A compatible Python 3.12 patch release may run the
+portable integrity checks, but it does not define a second research environment. See
+`environment/python_requirements.txt` and `REPRODUCIBILITY_STATUS.md`.
+
+The executable inference code and detailed Appendix D.6/F.6 record 5,000 bootstrap
+resamples (seed 20260802; event-type seed 20260803). The sentence stating 10,000 on
+page 28 of the fixed PDF is an isolated narrative discrepancy and does not describe
+the executed setting.
 
 ## Known limitations
 

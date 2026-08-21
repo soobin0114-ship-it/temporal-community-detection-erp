@@ -1,0 +1,15 @@
+track,profile,metric,locked_value,c8_tau_0p30,difference,pass
+binary,binary_dsbm_native,primary_macro_event_f1,0.050483959015705,0.05048395901570503,2.7755575615628914e-17,True
+binary,binary_dsbm_native,episode_inflation_ratio,0.9050925925925928,0.9050925925925927,-1.1102230246251565e-16,True
+binary,binary_dsbm_qcal,primary_macro_event_f1,0.0566137566137565,0.056613756613756595,9.71445146547012e-17,True
+binary,binary_dsbm_qcal,episode_inflation_ratio,0.4976851851851852,0.49768518518518523,5.551115123125783e-17,True
+binary,binary_louvain,primary_macro_event_f1,0.090190321142702,0.09019032114270205,4.163336342344337e-17,True
+binary,binary_louvain,episode_inflation_ratio,8.246527777777779,8.246527777777779,0.0,True
+binary,binary_mucha,primary_macro_event_f1,0.1040879314688838,0.1040879314688838,0.0,True
+binary,binary_mucha,episode_inflation_ratio,2.4814814814814814,2.4814814814814814,0.0,True
+weighted,weighted_dsbm_native,primary_macro_event_f1,0.2027021646683546,0.2027021646683546,0.0,True
+weighted,weighted_dsbm_native,episode_inflation_ratio,3.3935185185185186,3.3935185185185186,0.0,True
+weighted,weighted_louvain,primary_macro_event_f1,0.1630617482683308,0.16306174826833086,5.551115123125783e-17,True
+weighted,weighted_louvain,episode_inflation_ratio,3.9965277777777777,3.9965277777777777,0.0,True
+weighted,weighted_mucha,primary_macro_event_f1,0.1562919574047379,0.15629195740473792,2.7755575615628914e-17,True
+weighted,weighted_mucha,episode_inflation_ratio,40.875,40.875,0.0,True

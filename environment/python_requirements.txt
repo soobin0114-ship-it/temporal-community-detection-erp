@@ -1,8 +1,10 @@
-# Versions recorded by the project's Phase 0 environment check.
-python==3.13.2
+# Canonical interpreter recorded in the fixed ERP PDF: Python 3.12.7.
+# Python itself is installed before pip reads this file, so the line remains a comment.
+# Python 3.13.2 was an earlier packaging-only capture, not an analysis runtime.
+# python==3.12.7
 numpy==2.4.6
 pandas==3.0.3
-networkx==3.6.1
+networkx==3.3
 matplotlib==3.10.9
 scipy==1.17.1
 scikit-learn==1.8.0
@@ -10,7 +12,6 @@ seaborn==0.13.2
 leidenalg==0.12.0
 igraph==1.0.0
 
-# Note: the frozen analysis report records the implementation and method versions.
-# Package availability can differ on CSF; preserve the recorded method semantics and
-# validate against the supplied reference outputs.
-
+# Except for NetworkX 3.3, the package pins are the retained packaging capture rather
+# than a complete historical lock of the original 3.12.7 environment. This limitation
+# is explicit: do not describe the file as a fully reconstructed historical lock.

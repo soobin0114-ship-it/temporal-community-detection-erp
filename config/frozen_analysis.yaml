@@ -2,7 +2,7 @@ release:
   title: Comparison of Temporal Community Detection Methods in Dynamic Cross-Selling Networks
   status: public_release
   release_date: 2026-08-21
-  commit: RESOLVE_FROM_TAG_v1.0.0
+  commit: 2c441068abeb4094ba84067cc5124c9b58f79883
   tag: v1.0.0
 
 data:

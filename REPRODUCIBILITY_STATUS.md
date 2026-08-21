@@ -10,9 +10,9 @@ This is the single release-identity record for the Technical Appendix and reposi
 - Visibility checked: public on 2026-08-21
 - Fixed ERP PDF SHA-256: `affd72aeaee0e0dccaeF62af20e2163778bd7d175732deddd4b94757f6b73c80`
 - Examiner-facing release tag: `v1.0.0`
-- Commit resolved by that tag: obtain with `git rev-parse v1.0.0^{commit}`; the literal SHA is added by the post-tag metadata commit
+- Commit resolved by that tag: `2c441068abeb4094ba84067cc5124c9b58f79883`
 - GitHub-generated source ZIP filename: `temporal-community-detection-erp-1.0.0.zip`
-- GitHub-generated source ZIP SHA-256: calculated and added after the public tag archive is downloaded
+- GitHub-generated source ZIP SHA-256: `3de94a9846f8dfe719c0544e7a99407645dcb01588f2da23707d2165ad3e1556`
 
 Do not substitute the checksum of a historical CSF evidence archive for the tagged
 GitHub source archive.
@@ -42,13 +42,14 @@ the release's recorded and verifiable setting.
 
 ## Final validation transcript
 
-Pre-tag validation on 2026-08-21:
+Post-tag validation from a new public clone on 2026-08-21:
 
-- `sha256sum -c manifests/MANIFEST.sha256`: 75/75 OK
+- tag resolved to commit `2c441068abeb4094ba84067cc5124c9b58f79883`
+- `sha256sum -c manifests/MANIFEST.sha256`: 76/76 OK
 - aggregate claim-source hashes: 12/12 PASS
 - exact reference-table comparisons: 11/11 PASS
 - C7 evaluator cases: 14/14 PASS
-- independent local clean-copy validation: PASS
+- public tag clean-clone validation: PASS
 
 Commands:
 
@@ -61,5 +62,5 @@ git status --short
 git rev-parse HEAD
 ```
 
-The post-tag section records the remote tag clean-clone and archive checksum after
-publication.
+The metadata commit on `main` records the immutable tag target and archive checksum;
+tag `v1.0.0` remains the authoritative release snapshot.

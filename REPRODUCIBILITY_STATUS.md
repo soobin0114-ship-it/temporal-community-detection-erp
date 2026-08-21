@@ -8,11 +8,13 @@ This is the single release-identity record for the Technical Appendix and reposi
 - Release status: public release
 - Release date: 2026-08-21
 - Visibility checked: public on 2026-08-21
-- Fixed ERP PDF SHA-256: `affd72aeaee0e0dccaeF62af20e2163778bd7d175732deddd4b94757f6b73c80`
-- Examiner-facing release tag: `v1.0.1`
-- Commit resolved by that tag: `fffc9c43587e63404c94d617cef84ed9a6bc2802`
-- GitHub-generated source ZIP filename: `temporal-community-detection-erp-1.0.1.zip`
-- GitHub-generated source ZIP SHA-256: `2841a25478652fa1ff5b6eb40dfdf00bef0e6f18efaf72de2c8dd5441edec1b6`
+- Fixed ERP PDF: `BM-14213617-ERP_DATA72000_FF.pdf`
+- Fixed ERP PDF SHA-256: `ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`
+- Examiner-facing release tag: `v1.0.2`
+- Commit resolved by that tag: obtain with `git rev-parse v1.0.2^{}`
+- GitHub-generated source ZIP filename: `temporal-community-detection-erp-1.0.2.zip`
+- GitHub-generated source ZIP SHA-256: recorded on the default branch after the
+  immutable tagged archive is downloaded
 
 Do not substitute the checksum of a historical CSF evidence archive for the tagged
 GitHub source archive.
@@ -41,22 +43,16 @@ bootstrap resamples. This is the release's single recorded and verifiable settin
 
 ## Table 54 hierarchy-level verification
 
-The displayed Table 54 values match the `PROD_CODE_40` columns in
-`05_reference_outputs/core_claim_sources/method_size_weighted_hierarchy_purity.csv`:
-Louvain 0.920/0.344/0.322, Mucha 0.945/0.879 and dSBM-ICL 0.617/0.497 after the report's
-rounding. They do not match the `PROD_CODE_20` or `PROD_CODE_30` columns. Accordingly,
-the correct hierarchy label is `PROD_CODE_40`; no numerical value is changed.
+Table 54 reports hierarchy-purity values for `PROD_CODE_20`, `PROD_CODE_30` and
+`PROD_CODE_40`. After report rounding, all values map to the corresponding columns in
+`05_reference_outputs/core_claim_sources/method_size_weighted_hierarchy_purity.csv`.
+The size-weighted ordering Mucha > dSBM-ICL > Louvain is consistent across all three
+hierarchy levels; the unweighted ordering varies by level.
 
 ## Final validation transcript
 
-Post-tag validation from a new public clone on 2026-08-21:
-
-- tag resolved to commit `fffc9c43587e63404c94d617cef84ed9a6bc2802`
-- `sha256sum -c manifests/MANIFEST.sha256`: 76/76 OK
-- aggregate claim-source hashes: 12/12 PASS
-- exact reference-table comparisons: 11/11 PASS
-- C7 evaluator cases: 14/14 PASS
-- public tag clean-clone validation: PASS
+The default branch records the exact post-tag validation transcript after the immutable
+tag and GitHub source archive are available.
 
 Commands:
 
@@ -70,4 +66,4 @@ git rev-parse HEAD
 ```
 
 The metadata commit on `main` records the immutable tag target and archive checksum;
-tag `v1.0.1` remains the authoritative release snapshot.
+tag `v1.0.2` remains the authoritative release snapshot.

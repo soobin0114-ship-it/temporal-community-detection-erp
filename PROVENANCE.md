@@ -1,11 +1,11 @@
 # Provenance
 
 This repository is the curated reproducibility release for the ERP report
-*Comparison of Temporal Community Detection Methods in Dynamic Cross-Selling Networks*.
+*Comparing Community Detection Methods in Temporal Retail Co-Purchase Network*.
 
 The release was audited against the fixed submitted report
-`BM-14213617-ERP_DATA72000_F.pdf` (SHA-256
-`affd72aeaee0e0dccaeF62af20e2163778bd7d175732deddd4b94757f6b73c80`),
+`BM-14213617-ERP_DATA72000_FF.pdf` (SHA-256
+`ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`),
 the project code tree, the CSF execution packages, and the archived project input bundle.
 Only code, configuration, procedural documentation, and small reference outputs are
 included. No raw or derived Dunnhumby transaction data are included.
@@ -17,18 +17,13 @@ for deterministic release checking.
 
 Release status: public release. Release date: 2026-08-21. The repository is publicly
 reachable at https://github.com/soobin0114-ship-it/temporal-community-detection-erp.
-The examiner-facing release tag is `v1.0.1`; its resolved commit, tagged source-ZIP
+The examiner-facing release tag is `v1.0.2`; its resolved commit, tagged source-ZIP
 checksum, manifest result and clean-clone result are recorded together in
 `REPRODUCIBILITY_STATUS.md`.
 
-Tag `v1.0.1` resolves to commit
-`fffc9c43587e63404c94d617cef84ed9a6bc2802`. The downloaded archive
-`temporal-community-detection-erp-1.0.1.zip` has SHA-256
-`2841a25478652fa1ff5b6eb40dfdf00bef0e6f18efaf72de2c8dd5441edec1b6`.
-
-Post-tag validation from a new public clone produced 76/76 manifest entries OK, 12/12
-aggregate source hashes PASS, 11/11 exact reference-table comparisons PASS and 14/14
-C7 evaluator cases PASS. The clean-clone validation result was PASS.
+The default branch records the tag target, checksum of
+`temporal-community-detection-erp-1.0.2.zip` and clean-clone validation results after
+the immutable tag archive is available.
 
 The fixed report separately records the execution-time evidence archive
 `appendix_evidence_bundle_20260809.zip` with SHA-256

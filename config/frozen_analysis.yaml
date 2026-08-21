@@ -1,9 +1,9 @@
 release:
-  title: Comparison of Temporal Community Detection Methods in Dynamic Cross-Selling Networks
+  title: Comparing Community Detection Methods in Temporal Retail Co-Purchase Network
   status: public_release
   release_date: 2026-08-21
-  commit: fffc9c43587e63404c94d617cef84ed9a6bc2802
-  tag: v1.0.1
+  commit: resolved_from_annotated_tag
+  tag: v1.0.2
 
 data:
   product: "Dunnhumby Let's Get Sort-of-Real"

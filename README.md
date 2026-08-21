@@ -1,4 +1,4 @@
-# Comparison of Temporal Community Detection Methods in Dynamic Cross-Selling Networks
+# Comparing Community Detection Methods in Temporal Retail Co-Purchase Network
 
 ## Overview
 
@@ -41,19 +41,19 @@ documented audit; it does not automate redistribution or download.
 - Status: **public release**
 - Release date: **2026-08-21**
 - Public repository: https://github.com/soobin0114-ship-it/temporal-community-detection-erp
-- Examiner-facing tag: `v1.0.1`
-- Release commit: `fffc9c43587e63404c94d617cef84ed9a6bc2802`
-- Tagged source ZIP: `temporal-community-detection-erp-1.0.1.zip`
-- Tagged source ZIP SHA-256: `2841a25478652fa1ff5b6eb40dfdf00bef0e6f18efaf72de2c8dd5441edec1b6`
-- Fixed ERP PDF used for the release audit: SHA-256
-  `affd72aeaee0e0dccaeF62af20e2163778bd7d175732deddd4b94757f6b73c80`
-  (hexadecimal is case-insensitive).
+- Examiner-facing tag: `v1.0.2`
+- Release commit: resolve the immutable tag with `git rev-parse v1.0.2^{}`
+- Tagged source ZIP: `temporal-community-detection-erp-1.0.2.zip`
+- Tagged source ZIP SHA-256: recorded on the default branch in
+  `REPRODUCIBILITY_STATUS.md` after the immutable tag archive is downloaded
+- Fixed ERP PDF used for the release audit: `BM-14213617-ERP_DATA72000_FF.pdf`
+- Fixed ERP PDF SHA-256: `ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`
 
 The tag is the authoritative frozen identifier. The release record also names the
 commit resolved by that tag and the checksum of the downloaded tagged source ZIP.
 
-Post-tag validation from a new public clone: manifest 76/76 OK, aggregate source hashes
-12/12 PASS, exact reference tables 11/11 PASS and C7 evaluator cases 14/14 PASS.
+The exact post-tag clean-clone transcript is recorded on the default branch in
+`REPRODUCIBILITY_STATUS.md`.
 
 ## Reproduction in six steps
 
@@ -111,7 +111,7 @@ new stochastic refit will be bit-identical.
 
 ## Repository release and provenance
 
-The repository is a public release dated 2026-08-21. Tag `v1.0.1`, its resolved commit,
+The repository is a public release dated 2026-08-21. Tag `v1.0.2`, its resolved commit,
 the tagged source-ZIP SHA-256 and the validation transcript are controlled in
 `REPRODUCIBILITY_STATUS.md`. The release process regenerates
 `manifests/MANIFEST.sha256`, runs the privacy scan, performs clean-clone checks and runs
@@ -141,11 +141,11 @@ single analysis and reproduction setting used throughout the release.
 
 ## Table 54 hierarchy-level verification
 
-The numerical values reported in Table 54 correspond to the `PROD_CODE_40` columns in
+Table 54 reports hierarchy-purity values for `PROD_CODE_20`, `PROD_CODE_30` and
+`PROD_CODE_40`. After report rounding, all values map to the corresponding columns in
 `05_reference_outputs/core_claim_sources/method_size_weighted_hierarchy_purity.csv`.
-The table's hierarchy label is therefore `PROD_CODE_40`; the numerical values are
-unchanged. The same source CSV also retains the separately labelled `PROD_CODE_20` and
-`PROD_CODE_30` results for auditability.
+The size-weighted ordering Mucha > dSBM-ICL > Louvain is consistent across all three
+hierarchy levels; the unweighted ordering varies by level.
 
 ## Known limitations
 

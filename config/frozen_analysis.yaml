@@ -2,7 +2,7 @@ release:
   title: Comparing Community Detection Methods in Temporal Retail Co-Purchase Network
   status: public_release
   release_date: 2026-08-21
-  commit: resolved_from_annotated_tag
+  commit: 007f9f290642b20a7252686b2772c7aa830b064a
   tag: v1.0.2
 
 data:

@@ -11,10 +11,9 @@ This is the single release-identity record for the Technical Appendix and reposi
 - Fixed ERP PDF: `BM-14213617-ERP_DATA72000_FF.pdf`
 - Fixed ERP PDF SHA-256: `ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`
 - Examiner-facing release tag: `v1.0.2`
-- Commit resolved by that tag: obtain with `git rev-parse v1.0.2^{}`
+- Commit resolved by that tag: `007f9f290642b20a7252686b2772c7aa830b064a`
 - GitHub-generated source ZIP filename: `temporal-community-detection-erp-1.0.2.zip`
-- GitHub-generated source ZIP SHA-256: recorded on the default branch after the
-  immutable tagged archive is downloaded
+- GitHub-generated source ZIP SHA-256: `4e9f90ad3f910ab7a72b116e7cbb682c2224266d0e4a69d566b4dd6caa9946b9`
 
 Do not substitute the checksum of a historical CSF evidence archive for the tagged
 GitHub source archive.
@@ -51,8 +50,14 @@ hierarchy levels; the unweighted ordering varies by level.
 
 ## Final validation transcript
 
-The default branch records the exact post-tag validation transcript after the immutable
-tag and GitHub source archive are available.
+Post-tag validation from a new public clone on 2026-08-21:
+
+- tag resolved to commit `007f9f290642b20a7252686b2772c7aa830b064a`
+- `sha256sum -c manifests/MANIFEST.sha256`: 76/76 OK
+- aggregate claim-source hashes: 12/12 PASS
+- exact reference-table comparisons: 11/11 PASS
+- C7 evaluator cases: 14/14 PASS
+- public tag clean-clone validation: PASS
 
 Commands:
 

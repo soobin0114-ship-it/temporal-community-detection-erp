@@ -42,18 +42,17 @@ documented audit; it does not automate redistribution or download.
 - Release date: **2026-08-21**
 - Public repository: https://github.com/soobin0114-ship-it/temporal-community-detection-erp
 - Examiner-facing tag: `v1.0.2`
-- Release commit: resolve the immutable tag with `git rev-parse v1.0.2^{}`
+- Release commit: `007f9f290642b20a7252686b2772c7aa830b064a`
 - Tagged source ZIP: `temporal-community-detection-erp-1.0.2.zip`
-- Tagged source ZIP SHA-256: recorded on the default branch in
-  `REPRODUCIBILITY_STATUS.md` after the immutable tag archive is downloaded
+- Tagged source ZIP SHA-256: `4e9f90ad3f910ab7a72b116e7cbb682c2224266d0e4a69d566b4dd6caa9946b9`
 - Fixed ERP PDF used for the release audit: `BM-14213617-ERP_DATA72000_FF.pdf`
 - Fixed ERP PDF SHA-256: `ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`
 
 The tag is the authoritative frozen identifier. The release record also names the
 commit resolved by that tag and the checksum of the downloaded tagged source ZIP.
 
-The exact post-tag clean-clone transcript is recorded on the default branch in
-`REPRODUCIBILITY_STATUS.md`.
+Post-tag validation from a new public clone: manifest 76/76 OK, aggregate source hashes
+12/12 PASS, exact reference tables 11/11 PASS and C7 evaluator cases 14/14 PASS.
 
 ## Reproduction in six steps
 

@@ -21,9 +21,14 @@ The examiner-facing release tag is `v1.0.2`; its resolved commit, tagged source-
 checksum, manifest result and clean-clone result are recorded together in
 `REPRODUCIBILITY_STATUS.md`.
 
-The default branch records the tag target, checksum of
-`temporal-community-detection-erp-1.0.2.zip` and clean-clone validation results after
-the immutable tag archive is available.
+Tag `v1.0.2` resolves to commit
+`007f9f290642b20a7252686b2772c7aa830b064a`. The downloaded archive
+`temporal-community-detection-erp-1.0.2.zip` has SHA-256
+`4e9f90ad3f910ab7a72b116e7cbb682c2224266d0e4a69d566b4dd6caa9946b9`.
+
+Post-tag validation from a new public clone produced 76/76 manifest entries OK, 12/12
+aggregate source hashes PASS, 11/11 exact reference-table comparisons PASS and 14/14
+C7 evaluator cases PASS. The clean-clone validation result was PASS.
 
 The fixed report separately records the execution-time evidence archive
 `appendix_evidence_bundle_20260809.zip` with SHA-256

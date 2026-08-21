@@ -1,0 +1,3 @@
+# Release checksums cover exact repository bytes. Disable automatic line-ending
+# conversion so Windows and Linux clones receive the same files.
+* -text

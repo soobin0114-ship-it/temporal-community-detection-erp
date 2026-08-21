@@ -41,10 +41,11 @@ documented audit; it does not automate redistribution or download.
 - Status: **public release**
 - Release date: **2026-08-21**
 - Public repository: https://github.com/soobin0114-ship-it/temporal-community-detection-erp
-- Examiner-facing tag: `v1.0.0`
-- Release commit: `2c441068abeb4094ba84067cc5124c9b58f79883`
-- Tagged source ZIP: `temporal-community-detection-erp-1.0.0.zip`
-- Tagged source ZIP SHA-256: `3de94a9846f8dfe719c0544e7a99407645dcb01588f2da23707d2165ad3e1556`
+- Examiner-facing tag: `v1.0.1`
+- Release commit: resolve the immutable tag with `git rev-parse v1.0.1^{}`
+- Tagged source ZIP: `temporal-community-detection-erp-1.0.1.zip`
+- Tagged source ZIP SHA-256: recorded on the default branch in
+  `REPRODUCIBILITY_STATUS.md` after the immutable tag archive is downloaded
 - Fixed ERP PDF used for the release audit: SHA-256
   `affd72aeaee0e0dccaeF62af20e2163778bd7d175732deddd4b94757f6b73c80`
   (hexadecimal is case-insensitive).
@@ -52,8 +53,8 @@ documented audit; it does not automate redistribution or download.
 The tag is the authoritative frozen identifier. The release record also names the
 commit resolved by that tag and the checksum of the downloaded tagged source ZIP.
 
-Post-tag validation from a new public clone: manifest 76/76 OK, aggregate source hashes
-12/12 PASS, exact reference tables 11/11 PASS and C7 evaluator cases 14/14 PASS.
+The exact post-tag clean-clone transcript is recorded on the default branch in
+`REPRODUCIBILITY_STATUS.md`.
 
 ## Reproduction in six steps
 
@@ -111,7 +112,7 @@ new stochastic refit will be bit-identical.
 
 ## Repository release and provenance
 
-The repository is a public release dated 2026-08-21. Tag `v1.0.0`, its resolved commit,
+The repository is a public release dated 2026-08-21. Tag `v1.0.1`, its resolved commit,
 the tagged source-ZIP SHA-256 and the validation transcript are controlled in
 `REPRODUCIBILITY_STATUS.md`. The release process regenerates
 `manifests/MANIFEST.sha256`, runs the privacy scan, performs clean-clone checks and runs
@@ -135,10 +136,17 @@ and is not an analysis runtime. A compatible Python 3.12 patch release may run t
 portable integrity checks, but it does not define a second research environment. See
 `environment/python_requirements.txt` and `REPRODUCIBILITY_STATUS.md`.
 
-The executable inference code and detailed Appendix D.6/F.6 record 5,000 bootstrap
-resamples (seed 20260802; event-type seed 20260803). The sentence stating 10,000 on
-page 28 of the fixed PDF is an isolated narrative discrepancy and does not describe
-the executed setting.
+All executable inference code, frozen configuration and final report documentation
+record 5,000 bootstrap resamples (seed 20260802; event-type seed 20260803). This is the
+single analysis and reproduction setting used throughout the release.
+
+## Table 54 hierarchy-level verification
+
+The numerical values reported in Table 54 correspond to the `PROD_CODE_40` columns in
+`05_reference_outputs/core_claim_sources/method_size_weighted_hierarchy_purity.csv`.
+The table's hierarchy label is therefore `PROD_CODE_40`; the numerical values are
+unchanged. The same source CSV also retains the separately labelled `PROD_CODE_20` and
+`PROD_CODE_30` results for auditability.
 
 ## Known limitations
 

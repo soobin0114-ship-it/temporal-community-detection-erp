@@ -5,7 +5,7 @@ This repository is the curated reproducibility release for the ERP report
 
 The release was audited against the fixed submitted report
 `BM-14213617-ERP_DATA72000_Final.pdf` (SHA-256
-`ff1dbaff3e95767a1f8cde14b7a64e6835ed9294bec697d477664390c8dda707`),
+`e0a8b69dc03f922e8b26a4e3f0c8cf0f4b6275c8afe8ae6ecdc70e185dd109f8`),
 the project code tree, the CSF execution packages, and the archived project input bundle.
 Only code, configuration, procedural documentation, and small reference outputs are
 included. No raw or derived Dunnhumby transaction data are included.
@@ -19,10 +19,11 @@ for deterministic release checking.
 
 Release status: public release. Release date: 2026-08-29. The repository is publicly
 reachable at https://github.com/soobin0114-ship-it/temporal-community-detection-erp.
-The examiner-facing release tag is `v1.0.3`. Its resolved commit is recorded in the
-GitHub Release notes for `v1.0.3` and in the Technical Appendix submitted with the
-report; it is deliberately not written into the tagged tree, because a commit cannot
-contain its own identifier. Obtain it with `git rev-parse v1.0.3^{}`.
+The examiner-facing release tag is `v1.0.3`, which resolves to commit
+`2b6183ae6ccaa881667f73552b81b392f16f9e4c`. The identifier is recorded on the
+default branch, in the GitHub Release notes and in the submitted Technical Appendix;
+it is deliberately not written into the tagged tree, because a commit cannot contain
+its own identifier. Confirm it with `git rev-parse v1.0.3^{}`.
 
 Release history: tag `v1.0.2` was created and subsequently re-pointed while provenance
 placeholders were being completed. It is superseded and must not be used for

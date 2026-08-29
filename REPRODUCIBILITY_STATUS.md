@@ -9,10 +9,10 @@ This is the single release-identity record for the Technical Appendix and reposi
 - Release date: 2026-08-29
 - Visibility checked: public on 2026-08-29
 - Fixed ERP PDF: `BM-14213617-ERP_DATA72000_Final.pdf`
-- Fixed ERP PDF SHA-256: `ff1dbaff3e95767a1f8cde14b7a64e6835ed9294bec697d477664390c8dda707`
+- Fixed ERP PDF SHA-256: `e0a8b69dc03f922e8b26a4e3f0c8cf0f4b6275c8afe8ae6ecdc70e185dd109f8`
 - (post-tag correction recorded on the default branch; tag v1.0.3 is unchanged)
 - Examiner-facing release tag: `v1.0.3`
-- Commit resolved by that tag: obtain with `git rev-parse v1.0.3^{}`; also recorded in the GitHub Release notes and Technical Appendix
+- Commit resolved by that tag: `2b6183ae6ccaa881667f73552b81b392f16f9e4c`; confirm with `git rev-parse v1.0.3^{}`
 
 No checksum is claimed for GitHub-generated source archives. Use
 `manifests/MANIFEST.sha256` and `tools/verify_release_evidence.py` to verify the tagged

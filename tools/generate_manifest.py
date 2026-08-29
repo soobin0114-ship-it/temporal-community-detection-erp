@@ -18,14 +18,18 @@ def digest(path: Path) -> str:
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     output = root / "manifests" / "MANIFEST.sha256"
-    files = sorted(
+    files = [
         path
         for path in root.rglob("*")
         if path.is_file()
         and path != output
         and ".git" not in path.parts
         and "__pycache__" not in path.parts
-    )
+    ]
+    # Sort the serialized POSIX-style relative path, not Path objects. Path
+    # ordering follows host-platform semantics (including case handling), which
+    # made a Windows regeneration reorder an otherwise identical manifest.
+    files.sort(key=lambda path: path.relative_to(root).as_posix())
     lines = [f"{digest(path)}  {path.relative_to(root).as_posix()}" for path in files]
     # Force LF even on Windows so GNU `sha256sum -c` does not interpret a CR
     # as part of each manifest path.

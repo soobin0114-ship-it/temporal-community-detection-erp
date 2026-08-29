@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import subprocess
@@ -18,7 +19,28 @@ def digest(path: Path) -> str:
     return value.hexdigest()
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Verify packaged evidence hashes and compare candidate table outputs "
+            "with the frozen reference exports."
+        )
+    )
+    parser.add_argument(
+        "--actual-root",
+        type=Path,
+        default=None,
+        help=(
+            "Directory containing newly generated candidate CSV outputs. If omitted, "
+            "the packaged 05_reference_outputs directory is used as an integrity "
+            "self-check; that default does not demonstrate an independent refit."
+        ),
+    )
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
     root = Path(__file__).resolve().parents[1]
     coverage = root / "manifests" / "core_claim_coverage.csv"
     failures = 0
@@ -38,11 +60,20 @@ def main() -> int:
             else:
                 print(f"PASS: {row['report_items']} | SHA-256 {observed}")
 
+    actual_root = args.actual_root or (root / "05_reference_outputs")
+    if args.actual_root is None:
+        print(
+            "MODE: packaged-reference self-check; this validates release integrity, "
+            "not an independent reproduction."
+        )
+    else:
+        print(f"MODE: candidate-output comparison | actual root: {actual_root}")
+
     command = [
         sys.executable,
         str(root / "tools" / "verify_reference_outputs.py"),
         "--actual-root",
-        str(root / "05_reference_outputs"),
+        str(actual_root),
     ]
     result = subprocess.run(command, cwd=root, check=False)
     failures += int(result.returncode != 0)

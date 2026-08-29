@@ -4,11 +4,13 @@ This repository is the curated reproducibility release for the ERP report
 *Comparing Community Detection Methods in Temporal Retail Co-Purchase Network*.
 
 The release was audited against the fixed submitted report
-`BM-14213617-ERP_DATA72000_FF.pdf` (SHA-256
-`ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`),
+`BM-14213617-ERP_DATA72000_Final.pdf` (SHA-256
+`ff1dbaff3e95767a1f8cde14b7a64e6835ed9294bec697d477664390c8dda707`),
 the project code tree, the CSF execution packages, and the archived project input bundle.
 Only code, configuration, procedural documentation, and small reference outputs are
 included. No raw or derived Dunnhumby transaction data are included.
+
+(post-tag correction recorded on the default branch; tag v1.0.3 is unchanged)
 
 The synthetic and real-data analyses were executed before this release was assembled.
 The packaging step did not refit models, reselect parameters, or generate new research

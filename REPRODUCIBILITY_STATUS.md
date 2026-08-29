@@ -8,8 +8,9 @@ This is the single release-identity record for the Technical Appendix and reposi
 - Release status: public release
 - Release date: 2026-08-29
 - Visibility checked: public on 2026-08-29
-- Fixed ERP PDF: `BM-14213617-ERP_DATA72000_FF.pdf`
-- Fixed ERP PDF SHA-256: `ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`
+- Fixed ERP PDF: `BM-14213617-ERP_DATA72000_Final.pdf`
+- Fixed ERP PDF SHA-256: `ff1dbaff3e95767a1f8cde14b7a64e6835ed9294bec697d477664390c8dda707`
+- (post-tag correction recorded on the default branch; tag v1.0.3 is unchanged)
 - Examiner-facing release tag: `v1.0.3`
 - Commit resolved by that tag: obtain with `git rev-parse v1.0.3^{}`; also recorded in the GitHub Release notes and Technical Appendix
 

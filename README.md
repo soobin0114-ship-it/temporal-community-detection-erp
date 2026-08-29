@@ -1,173 +1,149 @@
-# Comparing Community Detection Methods in Temporal Retail Co-Purchase Network
+# Temporal Community Detection ERP Repository
 
-## Overview
+## Purpose
 
-This is the reproducibility repository accompanying the ERP report. It provides the
-frozen configuration, the core data-preparation and method code, the common evaluator,
-selected orchestration scripts, small reference outputs, and a deterministic release
-checker. The Technical Appendix is the formal procedural specification; this README is
-the execution entry point.
+This repository contains the code, configuration, environment records, and small
+aggregated CSV outputs needed to understand and reproduce the temporal retail
+co-purchase network workflow. This README is a directory and data-location guide.
 
-Repository URL: https://github.com/soobin0114-ship-it/temporal-community-detection-erp
+Raw Dunnhumby transactions and large generated working files are not stored in the
+repository.
 
-## What is included and not included
-
-Included: original project code required to identify the reported execution paths,
-frozen settings, environment records, script-to-output mapping, selected reported
-reference tables, provenance records, and the reference-output checker.
-
-Not included: Dunnhumby raw files, row-level or basket-level derivatives, large weekly
-edge lists, model-fit bodies, scheduler logs, credentials, personal absolute paths,
-GenLouvain source, compiled MEX files, or a licence grant for third-party software.
-
-## Data access
-
-Obtain Dunnhumby's **Let's Get Sort-of-Real** full nine-part dataset directly from
-https://www.dunnhumby.com/source-files/. Follow `data/README.md`. The release expects
-117 fiscal weeks and a fixed universe of 250 `PROD_CODE_10` categories after the
-documented audit; it does not automate redistribution or download.
-
-## Requirements
-
-- Python environment recorded in `environment/python_requirements.txt`.
-- R 4.5.0 with dynsbm 0.8 for the dSBM route.
-- MATLAB R2024b and GenLouvain 2.2.0 at commit
-  `4d7afc15ec6a8c0a5e979611bb383b58e61afe8a` for the Mucha route.
-- CPU execution; CSF/Slurm is required only for reproducing the original large-scale
-  scheduling pattern.
-
-## Release identity
-
-- Status: **public release**
-- Release date: **2026-08-21**
-- Public repository: https://github.com/soobin0114-ship-it/temporal-community-detection-erp
-- Examiner-facing tag: `v1.0.2`
-- Release commit: `007f9f290642b20a7252686b2772c7aa830b064a`
-- Tagged source ZIP: `temporal-community-detection-erp-1.0.2.zip`
-- Tagged source ZIP SHA-256: `4e9f90ad3f910ab7a72b116e7cbb682c2224266d0e4a69d566b4dd6caa9946b9`
-- Fixed ERP PDF used for the release audit: `BM-14213617-ERP_DATA72000_FF.pdf`
-- Fixed ERP PDF SHA-256: `ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`
-
-The tag is the authoritative frozen identifier. The release record also names the
-commit resolved by that tag and the checksum of the downloaded tagged source ZIP.
-
-Post-tag validation from a new public clone: manifest 76/76 OK, aggregate source hashes
-12/12 PASS, exact reference tables 11/11 PASS and C7 evaluator cases 14/14 PASS.
-
-## Reproduction in six steps
-
-1. **Prepare an isolated environment.** Install the recorded packages and third-party
-   components. Save your own Python package list, R `sessionInfo()`, and MATLAB `ver`
-   output. Expected time: environment-dependent.
-2. **Obtain and audit the data.** Place the nine provider archives outside the
-   repository, set `DUNNHUMBY_RAW_DIR`, and run the preflight. Confirm the totals in
-   `data/README.md`. Expected time: storage and hardware dependent; the full input is
-   approximately 4.3 GB compressed.
-3. **Build inputs.** Run the synthetic generator and binary/weighted input builders, or
-   build the 117 real weekly graphs. Inputs and outputs are listed in
-   `manifests/script_output_map.csv`. Expected time: hardware dependent.
-4. **Fit the three methods under the frozen settings.** Use the scripts in
-   `02_methods/` and `config/frozen_analysis.yaml`. Do not tune on held-out or real
-   outputs. Expected time: CSF/scheduler dependent.
-5. **Evaluate and assemble reported outputs.** Apply the common evaluator in
-   `03_evaluation/evaluator_v9_C3_C7/`, followed by only the mapped experiment scripts
-   in `04_experiments/`. Expected time: scheduler dependent; no portable wall-time is
-   asserted because the retained evidence records task counts rather than a complete
-   cross-platform timing log.
-6. **Verify release outputs.** From the repository root run:
-
-   ```text
-   python tools/verify_release_evidence.py
-   ```
-
-   Expected time: under one minute on a typical workstation. This validates release
-   packaging; it is not a substitute for refitting the stochastic models.
-
-Exact PowerShell and POSIX commands, output locations and stop conditions are in
-`docs/END_TO_END.md`. For retained scripts that import modules from another repository
-folder, use the cross-platform launcher rather than editing `PYTHONPATH`, for example:
+## Repository layout
 
 ```text
-python tools/run_with_repo_paths.py 03_evaluation/evaluator_v9_C3_C7/test_c7_event_f1_v9_FF.py
-python tools/run_with_repo_paths.py 01_data_preparation/phase2_step09_build_binary_inputs.py --help
+.
+|-- 01_data_preparation/   Raw-data checks and synthetic/real input builders
+|-- 02_methods/            Louvain, Mucha, and dSBM implementations
+|-- 03_evaluation/         Common lineage and event evaluator
+|-- 04_experiments/        Analysis and comparison scripts
+|-- 05_reference_outputs/  Small aggregated CSV outputs by analysis track
+|-- config/                Frozen analysis settings
+|-- data/                  Data-access and local-placement instructions
+|-- docs/                  End-to-end commands and file-flow documentation
+|-- environment/           Python, R, MATLAB, and CSF environment records
+|-- manifests/             Script, input, output, and stored-file indexes
+`-- tools/                 Repository helper scripts
 ```
 
-## Script-to-output map
+## Data locations
 
-`manifests/script_output_map.csv` maps every main Table 1-7 and the headline appendix
-tables in F.1-F.5, G.1-G.2, H.1-H.2, and I.1-I.3 to a generating or assembly route.
-Derived diagnostics are assigned to their parent route rather than expanded into an
-unbounded file catalogue.
+### Raw retail data
 
-## Verifying reference outputs
+The empirical analysis uses Dunnhumby's *Let's Get Sort-of-Real* full dataset. The
+provider distributes it as nine compressed parts. Keep the archives in a directory
+outside this repository and pass that directory to the preparation scripts with
+`--zip-dir`.
 
-`manifests/reference_outputs.csv` lists the exact table exports checked cell by cell.
-`manifests/core_claim_coverage.csv` extends the audit to the aggregate source files for
-Tables 3-7, Figures 4-6 and the principal appendix diagnostics. The release verifier
-checks those files by SHA-256 and then executes the cell-level table comparison. This
-is an integrity and coverage test of the packaged evidence; it is not a claim that a
-new stochastic refit will be bit-identical.
+See `data/README.md` for:
 
-## Repository release and provenance
+- the source-data location;
+- required input fields;
+- expected archive and week counts;
+- audited row exclusions and category universe; and
+- example raw-data, graph-output, and audit-output locations.
 
-The repository is a public release dated 2026-08-21. Tag `v1.0.2`, its resolved commit,
-the tagged source-ZIP SHA-256 and the validation transcript are controlled in
-`REPRODUCIBILITY_STATUS.md`. The release process regenerates
-`manifests/MANIFEST.sha256`, runs the privacy scan, performs clean-clone checks and runs
-`python tools/verify_release_evidence.py`. See `PROVENANCE.md`.
+No raw transactions, customer-level data, basket-level data, weekly edge lists, or
+other restricted derivatives are committed here.
 
-The final manifest check is:
+### Generated working data
+
+Generated inputs, memberships, model fits, and evaluation outputs are written to
+user-supplied working directories. Their locations are set by command-line arguments
+or the relevant control script.
+
+| Data group | Builder or route | Main output |
+|---|---|---|
+| Raw-data audit | `01_data_preparation/dunnhumby_real_zip_preflight.py` | Archive, field, and week audit files |
+| Real weekly networks | `01_data_preparation/build_real_weekly_copurchase_graphs.py` | Weekly binary and cosine-weighted graphs plus audit summaries |
+| Synthetic benchmark | `01_data_preparation/phase1_synthesis_data_F.py` | Synthetic temporal graphs and planted memberships/events |
+| Synthetic binary inputs | `01_data_preparation/phase2_step09_build_binary_inputs.py` | Binary method-input files |
+| Synthetic weighted inputs | `01_data_preparation/phase2_step13_build_weighted_inputs.py` | Weighted method-input files |
+| Method outputs | `02_methods/` | Louvain, Mucha, and dSBM memberships or fit summaries |
+| Evaluation outputs | `03_evaluation/` | Correspondence, lineage, episode, and Event-F1 files |
+| Analysis outputs | `04_experiments/` | Held-out and real-network summary files |
+
+The complete script-to-input/output index is
+`manifests/script_output_map.csv`. Exact command forms and expected output locations
+are documented in `docs/END_TO_END.md`.
+
+### Committed CSV outputs
+
+Small, non-row-level CSV files are stored under `05_reference_outputs/`:
 
 ```text
-python tools/generate_manifest.py
-sha256sum -c manifests/MANIFEST.sha256
+05_reference_outputs/
+|-- heldout_binary/        Binary held-out summary tables
+|-- heldout_weighted/      Weighted held-out summary tables
+|-- real_network/          Real-network structure and diagnostic tables
+|-- threshold_sweep/       Threshold-profile and audit tables
+`-- core_claim_sources/    Aggregated analysis-source CSVs
 ```
 
-The generator writes LF line endings on every platform so the second command is
-portable to GNU `sha256sum` on GitHub/Linux and Git Bash on Windows.
+| Folder | File structure |
+|---|---|
+| `heldout_binary/` | One row per method with event precision, recall, Event-F1, interval, and episode-inflation fields |
+| `heldout_weighted/` | One row per method with event and partition-recovery fields |
+| `real_network/` | Method summaries, dSBM run selections, candidate-rate tables, and week-level network diagnostics |
+| `threshold_sweep/` | Rows organised by representation/profile or audit item across stored threshold values |
+| `core_claim_sources/` | Aggregated scenario-, condition-, event-type-, method-, hierarchy-, case-, week-, or runtime-level records |
 
-## Python and bootstrap record
+Use `manifests/reference_outputs.csv` to locate the stored table-style CSVs and
+`manifests/core_claim_coverage.csv` to locate the aggregated source CSVs.
 
-The canonical analysis and reproduction interpreter recorded in the fixed ERP PDF is
-Python 3.12.7, with NetworkX 3.3. Python 3.13.2 was an earlier packaging-only capture
-and is not an analysis runtime. A compatible Python 3.12 patch release may run the
-portable integrity checks, but it does not define a second research environment. See
-`environment/python_requirements.txt` and `REPRODUCIBILITY_STATUS.md`.
+## Code locations
 
-All executable inference code, frozen configuration and final report documentation
-record 5,000 bootstrap resamples (seed 20260802; event-type seed 20260803). This is the
-single analysis and reproduction setting used throughout the release.
+### Data preparation
 
-## Table 54 hierarchy-level verification
+- `01_data_preparation/dunnhumby_real_zip_preflight.py`: checks the nine provider
+  archives before graph construction.
+- `01_data_preparation/build_real_weekly_copurchase_graphs.py`: builds the weekly real
+  binary and weighted networks.
+- `01_data_preparation/phase1_synthesis_data_F.py`: generates synthetic temporal
+  networks and ground truth.
+- `01_data_preparation/phase2_step09_build_binary_inputs.py`: assembles synthetic
+  binary inputs.
+- `01_data_preparation/phase2_step13_build_weighted_inputs.py`: assembles synthetic
+  weighted inputs.
 
-Table 54 reports hierarchy-purity values for `PROD_CODE_20`, `PROD_CODE_30` and
-`PROD_CODE_40`. After report rounding, all values map to the corresponding columns in
-`05_reference_outputs/core_claim_sources/method_size_weighted_hierarchy_purity.csv`.
-The size-weighted ordering Mucha > dSBM-ICL > Louvain is consistent across all three
-hierarchy levels; the unweighted ordering varies by level.
+### Community-detection methods
 
-## Known limitations
+```text
+02_methods/
+|-- louvain/   Python scripts for binary and weighted slice-by-slice Louvain
+|-- mucha/     Python control scripts and MATLAB GenLouvain task files
+`-- dsbm/      Python control scripts and R/dynsbm fitting code
+```
 
-- Raw and derived restricted data are absent, so the empirical route requires separate
-  provider access.
-- The full synthetic and empirical model-fitting pipeline was not re-executed while
-  packaging this release.
-- Historical scripts retain some CSF-oriented defaults; the release interface is the
-  documented CLI/config path, not a personal absolute path.
-- GenLouvain/MATLAB and dynsbm/R results can be sensitive to version, compiler, and
-  optimiser details; compare against the supplied references and record deviations.
-- Real-network lifecycle candidates are descriptive and have no ground-truth labels.
+### Evaluation and analysis
 
-## AI-assisted work
+- `03_evaluation/evaluator_v9_C3_C7/` contains the shared correspondence, lineage,
+  episode, and Event-F1 evaluator.
+- `04_experiments/` contains held-out, weighted, real-network, and supporting analysis
+  scripts that consume method outputs.
+- `config/frozen_analysis.yaml` contains the settings used by the preparation,
+  fitting, and evaluation routes.
 
-The required AI-use disclosure is provided in the submitted ERP report and is not
-duplicated here. AI assistance was used to organise this release and improve procedural
-documentation. No model was refit and no new numerical research result was introduced
-during packaging; the reported values were exported from, and checked against, the
-final report.
+## Reproduction files
 
-## Citation and contact
+| Need | Location |
+|---|---|
+| Data access and raw-data layout | `data/README.md` |
+| End-to-end commands and output locations | `docs/END_TO_END.md` |
+| Script, input, configuration, and output map | `manifests/script_output_map.csv` |
+| Stored table-output index | `manifests/reference_outputs.csv` |
+| Stored aggregate-source index | `manifests/core_claim_coverage.csv` |
+| Event and node-churn field specification | `manifests/event_node_churn_specification.csv` |
+| Python package record | `environment/python_requirements.txt` |
+| R session record | `environment/r_session_info.txt` |
+| MATLAB toolbox record | `environment/matlab_toolboxes.txt` |
+| CSF module record | `environment/csf_modules.txt` |
 
-Use the citation details in the submitted ERP report. Dataset-access questions should
-be directed to Dunnhumby through its Source Files page. Repository release contact is
-the owner of the GitHub account shown in the repository URL.
+## File formats
+
+- `.py`: data preparation, orchestration, evaluation, and analysis
+- `.R`: dSBM fitting
+- `.m`: Mucha/GenLouvain tasks
+- `.yaml`: frozen configuration
+- `.csv`: manifests and small aggregated outputs
+- `.md` and `.txt`: instructions and environment records

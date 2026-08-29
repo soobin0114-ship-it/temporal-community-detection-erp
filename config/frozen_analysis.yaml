@@ -1,9 +1,9 @@
 release:
   title: Comparing Community Detection Methods in Temporal Retail Co-Purchase Network
   status: public_release
-  release_date: 2026-08-21
-  commit: 007f9f290642b20a7252686b2772c7aa830b064a
-  tag: v1.0.2
+  release_date: 2026-08-29
+  commit: recorded_in_release_notes_and_technical_appendix
+  tag: v1.0.3
 
 data:
   product: "Dunnhumby Let's Get Sort-of-Real"

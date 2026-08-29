@@ -15,20 +15,20 @@ The packaging step did not refit models, reselect parameters, or generate new re
 claims. Reference CSV files are exact exports of the reported tables and are provided
 for deterministic release checking.
 
-Release status: public release. Release date: 2026-08-21. The repository is publicly
+Release status: public release. Release date: 2026-08-29. The repository is publicly
 reachable at https://github.com/soobin0114-ship-it/temporal-community-detection-erp.
-The examiner-facing release tag is `v1.0.2`; its resolved commit, tagged source-ZIP
-checksum, manifest result and clean-clone result are recorded together in
-`REPRODUCIBILITY_STATUS.md`.
+The examiner-facing release tag is `v1.0.3`. Its resolved commit is recorded in the
+GitHub Release notes for `v1.0.3` and in the Technical Appendix submitted with the
+report; it is deliberately not written into the tagged tree, because a commit cannot
+contain its own identifier. Obtain it with `git rev-parse v1.0.3^{}`.
 
-Tag `v1.0.2` resolves to commit
-`007f9f290642b20a7252686b2772c7aa830b064a`. The downloaded archive
-`temporal-community-detection-erp-1.0.2.zip` has SHA-256
-`4e9f90ad3f910ab7a72b116e7cbb682c2224266d0e4a69d566b4dd6caa9946b9`.
+Release history: tag `v1.0.2` was created and subsequently re-pointed while provenance
+placeholders were being completed. It is superseded and must not be used for
+examination. `v1.0.3` is the authoritative snapshot and has not been moved.
 
-Post-tag validation from a new public clone produced 76/76 manifest entries OK, 12/12
-aggregate source hashes PASS, 11/11 exact reference-table comparisons PASS and 14/14
-C7 evaluator cases PASS. The clean-clone validation result was PASS.
+GitHub-generated source archives are not byte-reproducible, so no checksum is claimed
+for the auto-generated ZIP. Integrity is established instead by
+`manifests/MANIFEST.sha256` and `tools/verify_release_evidence.py`.
 
 The fixed report separately records the execution-time evidence archive
 `appendix_evidence_bundle_20260809.zip` with SHA-256

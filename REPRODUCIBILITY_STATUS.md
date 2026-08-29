@@ -6,17 +6,16 @@ This is the single release-identity record for the Technical Appendix and reposi
 
 - Repository URL: https://github.com/soobin0114-ship-it/temporal-community-detection-erp
 - Release status: public release
-- Release date: 2026-08-21
-- Visibility checked: public on 2026-08-21
+- Release date: 2026-08-29
+- Visibility checked: public on 2026-08-29
 - Fixed ERP PDF: `BM-14213617-ERP_DATA72000_FF.pdf`
 - Fixed ERP PDF SHA-256: `ef4c6fcc1cab741ea638b2940f13702373d88dee7a3e14af1af3d0eda026804d`
-- Examiner-facing release tag: `v1.0.2`
-- Commit resolved by that tag: `007f9f290642b20a7252686b2772c7aa830b064a`
-- GitHub-generated source ZIP filename: `temporal-community-detection-erp-1.0.2.zip`
-- GitHub-generated source ZIP SHA-256: `4e9f90ad3f910ab7a72b116e7cbb682c2224266d0e4a69d566b4dd6caa9946b9`
+- Examiner-facing release tag: `v1.0.3`
+- Commit resolved by that tag: obtain with `git rev-parse v1.0.3^{}`; also recorded in the GitHub Release notes and Technical Appendix
 
-Do not substitute the checksum of a historical CSF evidence archive for the tagged
-GitHub source archive.
+No checksum is claimed for GitHub-generated source archives. Use
+`manifests/MANIFEST.sha256` and `tools/verify_release_evidence.py` to verify the tagged
+tree.
 
 ## Historical evidence archives
 
@@ -40,19 +39,10 @@ These are different artefacts and are intentionally not described as interchange
 All executable code, frozen configuration and final report documentation specify 5,000
 bootstrap resamples. This is the release's single recorded and verifiable setting.
 
-## Table 54 hierarchy-level verification
-
-Table 54 reports hierarchy-purity values for `PROD_CODE_20`, `PROD_CODE_30` and
-`PROD_CODE_40`. After report rounding, all values map to the corresponding columns in
-`05_reference_outputs/core_claim_sources/method_size_weighted_hierarchy_purity.csv`.
-The size-weighted ordering Mucha > dSBM-ICL > Louvain is consistent across all three
-hierarchy levels; the unweighted ordering varies by level.
-
 ## Final validation transcript
 
-Post-tag validation from a new public clone on 2026-08-21:
+Validation performed on the tree published under tag `v1.0.3`:
 
-- tag resolved to commit `007f9f290642b20a7252686b2772c7aa830b064a`
 - `sha256sum -c manifests/MANIFEST.sha256`: 76/76 OK
 - aggregate claim-source hashes: 12/12 PASS
 - exact reference-table comparisons: 11/11 PASS
@@ -70,5 +60,5 @@ git status --short
 git rev-parse HEAD
 ```
 
-The metadata commit on `main` records the immutable tag target and archive checksum;
-tag `v1.0.2` remains the authoritative release snapshot.
+Tag `v1.0.3` is the authoritative release snapshot. Its resolved commit is recorded
+outside the tagged tree.

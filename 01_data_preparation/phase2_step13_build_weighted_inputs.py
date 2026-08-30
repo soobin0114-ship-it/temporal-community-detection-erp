@@ -46,7 +46,13 @@ def sha256_file(path: Path) -> str:
 
 
 def load_manifest(split: str, limit: int | None) -> pd.DataFrame:
-    manifest = pd.read_csv(protocol.DATA_DIR / "scenario_manifest_v4.csv")
+    manifest_path = protocol.DATA_DIR / "scenario_manifest_v4.csv"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(
+            f"Missing scenario manifest: {manifest_path}. Run "
+            "01_data_preparation/phase2_step01_protocol_manifest.py first."
+        )
+    manifest = pd.read_csv(manifest_path)
     manifest = manifest[manifest["status"].eq("PASS")].copy()
     if split != "all":
         manifest = manifest[manifest["split"].eq(split)].copy()

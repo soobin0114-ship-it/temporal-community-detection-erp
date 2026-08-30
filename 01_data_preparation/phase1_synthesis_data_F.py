@@ -2,7 +2,7 @@
 Phase 1: Case 2 synthetic benchmark generation.
 
 Run from project_research:
-    python -X utf8 02_code/phase1_synthesis_data.py
+    python 01_data_preparation/phase1_synthesis_data_F.py
 
 Outputs:
     01_data/synthetic/case2/{calibrate,test}/{graphs,ground_truth,metadata,qc}

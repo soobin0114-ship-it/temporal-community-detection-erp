@@ -14,6 +14,11 @@ This is the single release-identity record for the Technical Appendix and reposi
 - Examiner-facing release tag: `v1.0.3`
 - Commit resolved by that tag: `2b6183ae6ccaa881667f73552b81b392f16f9e4c`; confirm with `git rev-parse v1.0.3^{}`
 
+The default branch contains post-tag portability corrections to missing modules,
+curated paths and the manifest hand-off. They do not move or redefine the v1.0.3
+examiner snapshot. Its 76/76 validation transcript below remains a statement about
+that tag, while the default-branch manifest describes the current corrected tree.
+
 No checksum is claimed for GitHub-generated source archives. Use
 `manifests/MANIFEST.sha256` and `tools/verify_release_evidence.py` to verify the tagged
 tree.

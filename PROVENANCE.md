@@ -12,6 +12,12 @@ included. No raw or derived Dunnhumby transaction data are included.
 
 (post-tag correction recorded on the default branch; tag v1.0.3 is unchanged)
 
+The default branch additionally restores release-curation omissions needed to follow
+the documented execution routes: the scenario-manifest stage, the real dSBM analysis
+module, the real Mucha task worker, and paths updated for the curated directory layout.
+These are portability corrections only; the frozen settings, submitted results,
+report identity and examiner-facing v1.0.3 tag are unchanged.
+
 The synthetic and real-data analyses were executed before this release was assembled.
 The packaging step did not refit models, reselect parameters, or generate new research
 claims. Reference CSV files are exact exports of the reported tables and are provided

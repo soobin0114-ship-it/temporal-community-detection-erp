@@ -57,6 +57,7 @@ or the relevant control script.
 | Raw-data audit | `01_data_preparation/dunnhumby_real_zip_preflight.py` | Archive, field, and week audit files |
 | Real weekly networks | `01_data_preparation/build_real_weekly_copurchase_graphs.py` | Weekly binary and cosine-weighted graphs plus audit summaries |
 | Synthetic benchmark | `01_data_preparation/phase1_synthesis_data_F.py` | Synthetic temporal graphs and planted memberships/events |
+| Synthetic scenario manifest | `01_data_preparation/phase2_step01_protocol_manifest.py` | Validated 180-scenario manifest consumed by both input builders |
 | Synthetic binary inputs | `01_data_preparation/phase2_step09_build_binary_inputs.py` | Binary method-input files |
 | Synthetic weighted inputs | `01_data_preparation/phase2_step13_build_weighted_inputs.py` | Weighted method-input files |
 | Method outputs | `02_methods/` | Louvain, Mucha, and dSBM memberships or fit summaries |
@@ -101,6 +102,8 @@ Use `manifests/reference_outputs.csv` to locate the stored table-style CSVs and
   binary and weighted networks.
 - `01_data_preparation/phase1_synthesis_data_F.py`: generates synthetic temporal
   networks and ground truth.
+- `01_data_preparation/phase2_step01_protocol_manifest.py`: validates the generated
+  scenario index and creates the shared Phase 2 scenario manifest.
 - `01_data_preparation/phase2_step09_build_binary_inputs.py`: assembles synthetic
   binary inputs.
 - `01_data_preparation/phase2_step13_build_weighted_inputs.py`: assembles synthetic

@@ -59,13 +59,13 @@ WORK_ITEMS = {
 }
 
 SOURCE_FILES = [
-    ROOT / "02_code/phase2_step06_pilot5_v9_gate_FF.py",
-    ROOT / "02_code/phase2_c7_adapter_v9_FF.py",
-    ROOT / "02_code/phase2_v9_event_f1_evaluator_FF.py",
-    ROOT / "02_code/phase2_symmetric_node_f1.py",
-    ROOT / "02_code/phase2_supervisor_diagnostics.py",
-    ROOT / "02_code/c6_corrected_six_profile_diagnostics.py",
-    ROOT / "02_code/integrated_protocol_freeze.py",
+    ROOT / "03_evaluation/evaluator_v9_C3_C7/phase2_step06_pilot5_v9_gate_FF.py",
+    ROOT / "03_evaluation/evaluator_v9_C3_C7/phase2_c7_adapter_v9_FF.py",
+    ROOT / "03_evaluation/evaluator_v9_C3_C7/phase2_v9_event_f1_evaluator_FF.py",
+    ROOT / "04_experiments/phase2_symmetric_node_f1.py",
+    ROOT / "04_experiments/phase2_supervisor_diagnostics.py",
+    ROOT / "04_experiments/c6_corrected_six_profile_diagnostics.py",
+    ROOT / "04_experiments/integrated_protocol_freeze.py",
 ]
 
 LOCKS = {

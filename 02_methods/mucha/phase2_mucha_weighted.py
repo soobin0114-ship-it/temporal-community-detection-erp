@@ -3,8 +3,8 @@
 This script prepares small, WI v9.1-compatible manifests and summarises the
 MATLAB GenLouvain worker output.  The first runnable gate is Pilot 4:
 
-    python -X utf8 02_code/phase2_mucha_binary.py prepare-pilot4
-    python -X utf8 02_code/phase2_mucha_binary.py summarise-pilot4
+    python tools/run_with_repo_paths.py 02_methods/mucha/phase2_mucha_weighted.py prepare-pilot4
+    python tools/run_with_repo_paths.py 02_methods/mucha/phase2_mucha_weighted.py summarise-pilot4
 
 M1 manifest generation is included, but M1 should only be submitted after
 Pilot 4 passes the alpha-direction and schema/runtime gates.

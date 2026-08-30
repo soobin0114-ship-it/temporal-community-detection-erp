@@ -10,7 +10,9 @@ from __future__ import annotations
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# This file lives two directories below the repository root after release
+# curation: 03_evaluation/evaluator_v9_C3_C7/phase2_v4_protocol.py.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 CASE = "case2"
 N_ACTIVE = 1000
@@ -52,7 +54,7 @@ DSBM_PERTURBATION_RATE = 0.2
 DSBM_ITER_MAX = 50
 
 SYNTHETIC_ROOT = PROJECT_ROOT / "01_data" / "synthetic"
-SCENARIO_INDEX_PATH = SYNTHETIC_ROOT / "scenario_index_F.csv"
+SCENARIO_INDEX_PATH = SYNTHETIC_ROOT / "scenario_index.csv"
 CASE_ROOT = SYNTHETIC_ROOT / CASE
 
 PHASE2_ROOT = PROJECT_ROOT / "03_experiments" / "phase2_method_comparison_v4"
@@ -67,4 +69,3 @@ def condition_id(mu: float, sparsity: str) -> str:
     mu_label = {0.1: "easy", 0.3: "mid", 0.5: "hard"}.get(float(mu), f"mu{mu:g}")
     sparsity_label = {"sparse": "sparse", "moderate": "mod", "dense": "dense"}[str(sparsity)]
     return f"{mu_label}-{sparsity_label}"
-

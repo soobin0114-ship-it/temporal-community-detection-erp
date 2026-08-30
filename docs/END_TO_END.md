@@ -22,6 +22,18 @@ compare outputs with the release evidence. MATLAB R2024b with the recorded GenLo
 commit and R 4.5.0 with dynsbm 0.8 are additionally required for the Mucha and dSBM
 routes.
 
+The GenLouvain source body is intentionally not redistributed. Place the recorded
+upstream revision at the path expected by all three MATLAB workers:
+
+```powershell
+git clone https://github.com/GenLouvain/GenLouvain.git external\GenLouvain-2.2
+git -C external\GenLouvain-2.2 checkout 4d7afc15ec6a8c0a5e979611bb383b58e61afe8a
+```
+
+Use the upstream licence and build instructions for any required MEX files, then
+record their hashes with the task metadata. `THIRD_PARTY.md` and
+`environment/matlab_toolboxes.txt` contain the corresponding dependency record.
+
 ## 2. Data preflight and real weekly graphs
 
 ```powershell
@@ -29,23 +41,32 @@ $RawDataDir = 'D:\path\to\dunnhumby-nine-zips'
 $WorkDir = 'D:\erp-reproduction'
 python 01_data_preparation\dunnhumby_real_zip_preflight.py --zip-dir $RawDataDir --report-dir "$WorkDir\preflight" --expected-parts 9 --expected-weeks 117
 python 01_data_preparation\build_real_weekly_copurchase_graphs.py --zip-dir $RawDataDir --output-dir "$WorkDir\real_graphs" --report-dir "$WorkDir\real_graph_audit" --top-n 250 --expected-zero-spend-rows 1045
+$env:ERP_REAL_GRAPH_DIR = (Resolve-Path "$WorkDir\real_graphs").Path
+$env:ERP_REAL_GRAPH_REPORT = (Resolve-Path "$WorkDir\real_graph_audit\real_retail_250_real_weekly_graph_build_report.json").Path
 ```
 
 Stop if the preflight does not report nine parts and 117 weeks, or if graph construction
 does not reproduce the fixed 250-category universe and recorded row audit. The raw
 provider archives and generated weekly graphs are intentionally outside this repository.
+Keep `ERP_REAL_GRAPH_DIR` and `ERP_REAL_GRAPH_REPORT` set for the real dSBM,
+Louvain/Mucha comparator and descriptive-analysis commands. If they are omitted, the
+controls use the retained historical locations under `01_data/real` and
+`03_experiments/phase2_real_graphs`.
 
 ## 3. Synthetic generation and input assembly
 
 ```powershell
 python 01_data_preparation\phase1_synthesis_data_F.py
+python tools\run_with_repo_paths.py 01_data_preparation\phase2_step01_protocol_manifest.py
 python tools\run_with_repo_paths.py 01_data_preparation\phase2_step09_build_binary_inputs.py --split all
 python tools\run_with_repo_paths.py 01_data_preparation\phase2_step13_build_weighted_inputs.py --split all
 ```
 
-The generator writes the retained historical layout under `01_data/synthetic` and
-`03_experiments/phase1_synthesis_data`. Do not use `--clean` unless you explicitly want
-to remove a prior generated synthetic tree.
+The generator writes `01_data/synthetic/scenario_index.csv` and the retained graph
+layout. The protocol-manifest step validates the 180 scenarios and writes
+`03_experiments/phase2_method_comparison_v4/data/scenario_manifest_v4.csv`, which is
+the required input to both assembly commands. Do not use `--clean` unless you
+explicitly want to remove a prior generated synthetic tree.
 
 ## 4. Method execution routes
 
@@ -191,6 +212,12 @@ that the predeclared Q=20 boundary gate fired.
 ```powershell
 python tools\run_with_repo_paths.py 02_methods\dsbm\dsbm_real_production_control.py self-test
 python tools\run_with_repo_paths.py 02_methods\dsbm\dsbm_real_production_control.py freeze --feasibility-array-job-id <FEASIBILITY_ARRAY_JOB_ID>
+
+# Freeze the real Louvain/Mucha comparator before any final dSBM result exists.
+python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_control.py self-test
+python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_control.py freeze-v2
+python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_control.py prepare
+
 python tools\run_with_repo_paths.py 02_methods\dsbm\dsbm_real_production_control.py prepare-base
 
 $env:DSBM_N_NODES = '250'
@@ -223,7 +250,42 @@ Remove-Item Env:DSBM_N_NODES,Env:DSBM_T_WEEKS,Env:DSBM_METHOD_ROOT,Env:DSBM_Q_TA
 
 For scheduler workers, call `task-complete` first and run R only when no reusable PASS
 result exists. After `collect-base`, skip the extension block when the report says no
-extension is required and call `collect-final` directly.
+extension is required and call `collect-final` directly. The comparator freeze is
+fail-closed: it must occur after the real dSBM parent lock and integrated weighted lock
+exist, but before `dsbm_real_final_selection_report.json` is created.
+
+### 4.4 Real-data Louvain/Mucha comparator and descriptive analysis
+
+The preparation stage above emits exactly 15 tasks: Louvain tasks 1-10 and Mucha
+tasks 11-15. Run every manifest row. Python `run-task` is intentionally Louvain-only;
+the Mucha rows use the separate real-data MATLAB worker supplied in `02_methods/mucha`.
+
+```powershell
+$ComparatorTasks = Import-Csv '03_experiments\phase2_real_exploratory_comparator\configs\real_comparator_tasks.csv'
+foreach ($Task in $ComparatorTasks) {
+    $TaskIndex = [int]$Task.task_index
+    if ($Task.method -eq 'louvain') {
+        python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_control.py run-task --task-index $TaskIndex
+    }
+    elseif ($Task.method -eq 'mucha') {
+        $TaskCsv = '03_experiments/phase2_real_exploratory_comparator/configs/real_comparator_tasks.csv'
+        matlab -batch "addpath('02_methods/mucha'); run_mucha_real_comparator_task($TaskIndex,'$TaskCsv')"
+    }
+}
+
+python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_control.py status
+python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_control.py collect
+python tools\run_with_repo_paths.py 04_experiments\dunnhumby_real_case_study_analysis.py self-test
+python tools\run_with_repo_paths.py 04_experiments\dunnhumby_real_case_study_analysis.py run
+python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_analysis.py self-test
+python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_analysis.py run
+```
+
+If `status` reports missing or invalid tasks, rerun only the indices written to
+`real_comparator_retry_spec.txt`, then repeat `status` and `collect`. The analysis
+commands require the dSBM final selection and all 15 comparator fits to be PASS. As in
+the report, these real-network outputs are descriptive robustness evidence and are not
+ground-truth accuracy measures.
 
 ## 5. Evaluation and report assembly
 
@@ -234,12 +296,11 @@ python tools\run_with_repo_paths.py 04_experiments\heldout_paper_strengthening_s
 python tools\run_with_repo_paths.py 04_experiments\heldout_paper_strengthening_suite.py c8-collect
 python tools\run_with_repo_paths.py 04_experiments\heldout_paper_strengthening_suite.py agreement-collect
 python tools\run_with_repo_paths.py 04_experiments\heldout_paper_strengthening_suite.py audit
-python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_analysis.py self-test
-python tools\run_with_repo_paths.py 04_experiments\real_data_comparator_analysis.py run
 ```
 
 These commands require the upstream membership and scenario outputs produced by the
-fit stages. The release packaging process did not re-execute those stochastic fits.
+fit stages. The real-data comparator commands are given in Section 4.4. The release
+packaging process did not re-execute those stochastic fits.
 
 ## 6. Deterministic release verification
 

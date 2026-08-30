@@ -6,11 +6,11 @@ seed-level partition so the common v9 C3-C7 evaluator can score the output.
 
 Typical CSF use:
 
-    python -X utf8 02_code/phase2_louvain_weighted.py prepare-coarse
-    python -X utf8 02_code/phase2_louvain_weighted.py run-task --task-index 1
-    python -X utf8 02_code/phase2_louvain_weighted.py score-v9
-    python -X utf8 02_code/phase2_louvain_weighted.py summarise-v9
-    python -X utf8 02_code/phase2_louvain_weighted.py prepare-local --winner-gamma G
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_weighted.py prepare-coarse
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_weighted.py run-task --task-index 1
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_weighted.py score-v9
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_weighted.py summarise-v9
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_weighted.py prepare-local --winner-gamma G
 """
 
 from __future__ import annotations

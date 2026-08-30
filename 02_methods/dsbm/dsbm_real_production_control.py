@@ -27,6 +27,7 @@ import gzip
 import hashlib
 import json
 import math
+import os
 import statistics
 from collections import Counter
 from dataclasses import dataclass
@@ -38,10 +39,15 @@ import pandas as pd
 
 
 PROJECT_ROOT = Path(".")
-GRAPH_DIR = Path("01_data/real/real_retail_250_graphs")
+GRAPH_DIR = Path(
+    os.environ.get("ERP_REAL_GRAPH_DIR", "01_data/real/real_retail_250_graphs")
+)
 GRAPH_REPORT = Path(
-    "03_experiments/phase2_real_graphs/reports/"
-    "real_retail_250_real_weekly_graph_build_report.json"
+    os.environ.get(
+        "ERP_REAL_GRAPH_REPORT",
+        "03_experiments/phase2_real_graphs/reports/"
+        "real_retail_250_real_weekly_graph_build_report.json",
+    )
 )
 FEAS_ROOT = Path("03_experiments/phase2_dsbm_real_feasibility")
 FEAS_REPORT = FEAS_ROOT / "reports/dsbm_real_feasibility_summary_report.json"
@@ -84,6 +90,14 @@ ITER_MAX = 50
 PERTURBATION_RATE = 0.2
 BOUNDARY_Q = 20
 BOUNDARY_SELECTION_RATE_TRIGGER = 0.05
+
+FROZEN_SOURCE_FILES = [
+    Path("02_methods/dsbm/dsbm_binary_stability_pilot.R"),
+    Path("03_evaluation/evaluator_v9_C3_C7/phase2_step06_pilot5_v9_gate_FF.py"),
+    Path("02_methods/dsbm/dsbm_real_production_control.py"),
+    Path("04_experiments/dunnhumby_real_case_study_analysis.py"),
+    Path("tools/run_with_repo_paths.py"),
+]
 
 
 @dataclass(frozen=True)
@@ -334,17 +348,7 @@ def freeze(args: argparse.Namespace) -> None:
     for path in graph_artifacts() + [
         FEAS_REPORT,
         FEAS_TASK_SUMMARY,
-        Path("02_code/dsbm_binary_stability_pilot.R"),
-        Path("02_code/phase2_step06_pilot5_v9_gate_FF.py"),
-        Path("02_code/dsbm_real_production_control.py"),
-        Path("02_code/dunnhumby_real_case_study_analysis.py"),
-        Path("02_code/csf_dsbm_real_production_fit.slurm"),
-        Path("02_code/csf_dsbm_real_production_collect.slurm"),
-        Path("02_code/csf_dunnhumby_real_case_study_analysis.slurm"),
-        Path("02_code/submit_csf_dsbm_real_production.sh"),
-        Path("02_code/submit_csf_dsbm_real_extension.sh"),
-        Path("02_code/submit_csf_dsbm_real_retry.sh"),
-        Path("02_code/monitor_csf_dsbm_real.sh"),
+        *FROZEN_SOURCE_FILES,
     ]:
         if not path.exists():
             raise FileNotFoundError(path)
@@ -1074,6 +1078,12 @@ def collect_final(_: argparse.Namespace) -> None:
 
 
 def self_test(_: argparse.Namespace) -> None:
+    missing_sources = [str(path) for path in FROZEN_SOURCE_FILES if not path.is_file()]
+    if missing_sources:
+        raise FileNotFoundError(
+            "Curated real-dSBM source files are missing: "
+            + ", ".join(missing_sources)
+        )
     base = build_tasks(
         BASE_Q_VALUES, BASE_ROOT, "real_production_Q2_Q20_R5"
     )
@@ -1100,6 +1110,7 @@ def self_test(_: argparse.Namespace) -> None:
                 "boundary_rate_one_of_five": 0.2,
                 "permutation_invariant_nmi": nmi,
                 "permutation_invariant_vi": vi,
+                "source_paths_validated": True,
             },
             indent=2,
         )

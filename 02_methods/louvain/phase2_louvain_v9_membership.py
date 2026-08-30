@@ -7,10 +7,10 @@ seed-level partition so the common v9 C3-C7 evaluator can score the output.
 
 Typical CSF use:
 
-    python -X utf8 02_code/phase2_louvain_v9_membership.py prepare-v9
-    python -X utf8 02_code/phase2_louvain_v9_membership.py run-task --task-index 1
-    python -X utf8 02_code/phase2_louvain_v9_membership.py score-v9
-    python -X utf8 02_code/phase2_louvain_v9_membership.py summarise-v9
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_v9_membership.py prepare-v9
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_v9_membership.py run-task --task-index 1
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_v9_membership.py score-v9
+    python tools/run_with_repo_paths.py 02_methods/louvain/phase2_louvain_v9_membership.py summarise-v9
 """
 
 from __future__ import annotations

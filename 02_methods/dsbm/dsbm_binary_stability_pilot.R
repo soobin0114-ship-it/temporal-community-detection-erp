@@ -807,7 +807,7 @@ summarise_results <- function() {
     sprintf("recommended_nstart: %d", recommended_nstart),
     sprintf("criterion: >=3 successful repeats, same selected Q in >=4/5 repeats, and median pairwise NMI >= 0.90"),
     sprintf("retry_task_indices: %s", if (nzchar(retry_array_spec)) retry_array_spec else "none"),
-    sprintf("retry_command_template: sbatch --array=%s 02_code/csf_dsbm_binary_stability.slurm", if (nzchar(retry_array_spec)) retry_array_spec else "<none>"),
+    sprintf("retry_command_template: rerun the task indices %s with the documented R command", if (nzchar(retry_array_spec)) retry_array_spec else "<none>"),
     "",
     "condition_id | selected_q_distribution | same_q_max | median_nmi | median_vi | stability_pass",
     apply(condition_rows, 1, function(x) paste(
@@ -1004,13 +1004,13 @@ summarise_q_results <- function() {
 
 usage <- function() {
   cat("Usage:\n")
-  cat("  Rscript --vanilla 02_code/dsbm_binary_stability_pilot.R prepare\n")
-  cat("  Rscript --vanilla 02_code/dsbm_binary_stability_pilot.R prepare-q\n")
-  cat("  Rscript --vanilla 02_code/dsbm_binary_stability_pilot.R repro-check --task-index N [--nb-cores 4] [--qmin 2 --qmax 3 --nstart 25 --iter-max 15]\n")
-  cat("  Rscript --vanilla 02_code/dsbm_binary_stability_pilot.R run-task --task-index N [--nb-cores 4]\n")
-  cat("  Rscript --vanilla 02_code/dsbm_binary_stability_pilot.R run-q-task --task-index N [--nb-cores 4]\n")
-  cat("  Rscript --vanilla 02_code/dsbm_binary_stability_pilot.R summarise\n")
-  cat("  Rscript --vanilla 02_code/dsbm_binary_stability_pilot.R summarise-q\n")
+  cat("  Rscript --vanilla 02_methods/dsbm/dsbm_binary_stability_pilot.R prepare\n")
+  cat("  Rscript --vanilla 02_methods/dsbm/dsbm_binary_stability_pilot.R prepare-q\n")
+  cat("  Rscript --vanilla 02_methods/dsbm/dsbm_binary_stability_pilot.R repro-check --task-index N [--nb-cores 4] [--qmin 2 --qmax 3 --nstart 25 --iter-max 15]\n")
+  cat("  Rscript --vanilla 02_methods/dsbm/dsbm_binary_stability_pilot.R run-task --task-index N [--nb-cores 4]\n")
+  cat("  Rscript --vanilla 02_methods/dsbm/dsbm_binary_stability_pilot.R run-q-task --task-index N [--nb-cores 4]\n")
+  cat("  Rscript --vanilla 02_methods/dsbm/dsbm_binary_stability_pilot.R summarise\n")
+  cat("  Rscript --vanilla 02_methods/dsbm/dsbm_binary_stability_pilot.R summarise-q\n")
 }
 
 if (length(args) < 1L) {

@@ -25,10 +25,15 @@ import pandas as pd
 
 
 ROOT = Path(".")
-GRAPH_DIR = Path("01_data/real/real_retail_250_graphs")
+GRAPH_DIR = Path(
+    os.environ.get("ERP_REAL_GRAPH_DIR", "01_data/real/real_retail_250_graphs")
+)
 GRAPH_REPORT = Path(
-    "03_experiments/phase2_real_graphs/reports/"
-    "real_retail_250_real_weekly_graph_build_report.json"
+    os.environ.get(
+        "ERP_REAL_GRAPH_REPORT",
+        "03_experiments/phase2_real_graphs/reports/"
+        "real_retail_250_real_weekly_graph_build_report.json",
+    )
 )
 SCENARIO_ID = "real_retail_250"
 N_NODES = 250
@@ -54,8 +59,8 @@ INTEGRATED_LOCK = Path(
     "03_experiments/phase2_integrated_protocol_lock/reports/"
     "integrated_protocol_lock.json"
 )
-WEIGHTED_LOCK_SOURCE = Path("02_code/weighted_heldout_locked_pipeline.py")
-INTEGRATED_FREEZE_SOURCE = Path("02_code/integrated_protocol_freeze.py")
+WEIGHTED_LOCK_SOURCE = Path("04_experiments/weighted_heldout_locked_pipeline.py")
+INTEGRATED_FREEZE_SOURCE = Path("04_experiments/integrated_protocol_freeze.py")
 
 COMP_ROOT = Path("03_experiments/phase2_real_exploratory_comparator")
 CONFIG_DIR = COMP_ROOT / "configs"
@@ -83,19 +88,11 @@ MUCHA_RUNS = list(range(1, 6))
 DSBM_SEEDS = {900_000 + 100 * run for run in range(1, 6)}
 
 FROZEN_NEW_FILES = [
-    Path(
-        "00_docs/execution_notes/"
-        "real_data_louvain_mucha_comparator_design_20260729.md"
-    ),
-    Path("02_code/real_data_comparator_control.py"),
-    Path("02_code/run_mucha_real_comparator_task.m"),
-    Path("02_code/real_data_comparator_analysis.py"),
-    Path("02_code/csf_real_comparator_fit.slurm"),
-    Path("02_code/csf_real_comparator_collect.slurm"),
-    Path("02_code/csf_real_comparator_analysis.slurm"),
-    Path("02_code/submit_csf_real_comparator.sh"),
-    Path("02_code/submit_csf_real_comparator_retry.sh"),
-    Path("02_code/monitor_csf_real_comparator.sh"),
+    Path("04_experiments/real_data_comparator_control.py"),
+    Path("02_methods/mucha/run_mucha_real_comparator_task.m"),
+    Path("04_experiments/real_data_comparator_analysis.py"),
+    Path("04_experiments/dunnhumby_real_case_study_analysis.py"),
+    Path("tools/run_with_repo_paths.py"),
 ]
 
 
@@ -1088,6 +1085,12 @@ def collect(_: argparse.Namespace) -> None:
 
 
 def self_test(_: argparse.Namespace) -> None:
+    missing_sources = [str(path) for path in FROZEN_NEW_FILES if not path.is_file()]
+    if missing_sources:
+        raise FileNotFoundError(
+            "Curated real-comparator source files are missing: "
+            + ", ".join(missing_sources)
+        )
     stats = {
         "scenario_weight_scale": 0.2,
         "total_intralayer_weight": 100.0,
@@ -1113,6 +1116,7 @@ def self_test(_: argparse.Namespace) -> None:
                 "mucha_runs": 5,
                 "seed_collision": False,
                 "parent_lock_overwrite": False,
+                "source_paths_validated": True,
             },
             indent=2,
         )

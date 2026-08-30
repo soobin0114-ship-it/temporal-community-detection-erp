@@ -5,7 +5,7 @@ This repository is the curated reproducibility release for the ERP report
 
 The release was audited against the fixed submitted report
 `BM-14213617-ERP_DATA72000_Final.pdf` (SHA-256
-`4eb083c71dd98a54dcef743f1dc5c958af0c6184705d1c5be1e704de8c255d0c`),
+`518535f47bb4db2af1c59e5e117293331bc3c88bdd8ad2847b81ba7be358d7a1`),
 the project code tree, the CSF execution packages, and the archived project input bundle.
 Only code, configuration, procedural documentation, and small reference outputs are
 included. No raw or derived Dunnhumby transaction data are included.
